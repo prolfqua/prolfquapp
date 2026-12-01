@@ -58,6 +58,12 @@ run_contrasts_twofactor <- function(annotation_file, f1, f2, interactions = TRUE
   if (length(missing_cols) > 0) {
     stop("Column(s) not found: ", paste(missing_cols, collapse = ", "), call. = FALSE)
   }
+  # factor() sorts the raw levels, so numeric levels keep their numeric order once renamed.
+  df[c(f1, f2)] <- lapply(df[c(f1, f2)], function(x) {
+    x <- factor(x)
+    levels(x) <- sanitize_group_levels(levels(x))
+    x
+  })
   prolfqua::annotation_add_contrasts(
     df,
     primary_col = f1,

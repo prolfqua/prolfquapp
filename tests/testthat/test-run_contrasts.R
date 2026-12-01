@@ -99,6 +99,100 @@ test_that("run_contrasts_twofactor decreasing reverses the contrast direction", 
   expect_contains(contrast_names(TRUE), c("PKD1_vs_WT", "PKD1_vs_WT_at_F", "PKD1_vs_WT_at_M"))
 })
 
+test_that("run_contrasts_twofactor contrasts match the groups read_annotation derives from levels with '-'", {
+  csv <- withr::local_tempfile(fileext = ".csv")
+  annot <- data.frame(
+    file = paste0("s", 1:8, ".raw"),
+    name = paste0("s", 1:8),
+    bait = rep(c("CONTROL", "PPE4"), each = 4),
+    genotype = rep(c("PE5-PPE4", "wt"), times = 4)
+  )
+  readr::write_csv(annot, csv)
+
+  result <- prolfquapp::run_contrasts_twofactor(csv, f1 = "bait", f2 = "genotype")
+  expect_setequal(result$Group, c("CONTROL_PE5_PPE4", "CONTROL_wt", "PPE4_PE5_PPE4", "PPE4_wt"))
+  expect_contains(result$Contrast, "G_PPE4_PE5_PPE4 - G_CONTROL_PE5_PPE4")
+
+  contrasts <- prolfquapp::read_annotation(result)$contrasts
+  contrast_groups <- unlist(lapply(contrasts, function(x) all.vars(str2lang(x))))
+  expect_true(all(contrast_groups %in% paste0("G_", result$Group)))
+})
+
+test_that("run_contrasts_twofactor turns levels with operators, separators and comment signs into groups", {
+  csv <- withr::local_tempfile(fileext = ".csv")
+  levels <- c("A:B", "x&y", "50%", "a,b", "pH=7", "a#1", "IL6 + TNF")
+  annot <- data.frame(
+    file = paste0("s", seq_len(2 * length(levels)), ".raw"),
+    name = paste0("s", seq_len(2 * length(levels))),
+    bait = rep(c("CONTROL", "PPE4"), each = length(levels)),
+    genotype = rep(levels, times = 2)
+  )
+  readr::write_csv(annot, csv)
+
+  result <- prolfquapp::run_contrasts_twofactor(csv, f1 = "bait", f2 = "genotype", interactions = FALSE)
+  expect_contains(
+    result$Group,
+    c("PPE4_A_B", "PPE4_x_y", "PPE4_50_", "PPE4_a_b", "PPE4_pH_7", "PPE4_a_1", "PPE4_IL6_TNF")
+  )
+
+  contrasts <- prolfquapp::read_annotation(result)$contrasts
+  for (contrast in contrasts) {
+    expect_true(all(all.vars(str2lang(contrast)) %in% paste0("G_", result$Group)), label = contrast)
+  }
+})
+
+test_that("run_contrasts_twofactor keeps numeric levels in numeric order and renames negative ones", {
+  csv <- withr::local_tempfile(fileext = ".csv")
+  annot <- data.frame(
+    file = paste0("s", 1:12, ".raw"),
+    time = rep(c(-1, 2, 10), times = 4),
+    genotype = rep(c("KO", "WT"), each = 6)
+  )
+  readr::write_csv(annot, csv)
+
+  result <- prolfquapp::run_contrasts_twofactor(csv, f1 = "time", f2 = "genotype", interactions = FALSE)
+  expect_contains(result$ContrastName, c("2_vs__1", "10_vs_2"))
+  expect_contains(result$Group, "_1_KO")
+})
+
+test_that("run_contrasts_twofactor errors when two levels become the same group", {
+  csv <- withr::local_tempfile(fileext = ".csv")
+  annot <- data.frame(
+    file = paste0("s", 1:4, ".raw"),
+    bait = c("CONTROL", "CONTROL", "PPE4", "PPE4"),
+    genotype = c("PE5-PPE4", "PE5_PPE4", "PE5-PPE4", "PE5_PPE4")
+  )
+  readr::write_csv(annot, csv)
+
+  expect_error(
+    prolfquapp::run_contrasts_twofactor(csv, f1 = "bait", f2 = "genotype"),
+    "'PE5-PPE4', 'PE5_PPE4' become identical"
+  )
+})
+
+test_that("an annotation with more contrasts than samples is read back with every sample and every contrast", {
+  csv <- withr::local_tempfile(fileext = ".csv")
+  out <- withr::local_tempfile(fileext = ".csv")
+  genotypes <- c("G13v1", "PE5-PPE4", "wt")
+  annot <- data.frame(
+    file = paste0("s", 1:6, ".raw"),
+    name = paste0("s", 1:6),
+    genotype = rep(genotypes, times = 2),
+    bait = rep(c("CONTROL", "PPE4"), each = 3),
+    CONTROL = rep(c("C", "T"), each = 3)
+  )
+  readr::write_csv(annot, csv)
+
+  # 3 main + 6 level-specific + 3 interaction contrasts for 6 samples
+  prolfquapp::write_annotation_file(prolfquapp::run_contrasts_twofactor(csv, f1 = "genotype", f2 = "bait"), out)
+  res <- prolfquapp::read_annotation(prolfquapp::read_table_data(out))
+  expect_identical(res$annot$file, annot$file)
+  expect_length(res$contrasts, 12)
+  for (contrast in res$contrasts) {
+    expect_true(all(all.vars(str2lang(contrast)) %in% paste0("G_", res$annot$Group)), label = contrast)
+  }
+})
+
 test_that("run_contrasts_twofactor errors on missing columns", {
   skip_if(nchar(csv_s1) == 0, "scenario1 CSV not installed")
 

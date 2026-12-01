@@ -1,3 +1,21 @@
+# Group levels become symbols in contrast expressions such as "G_a - G_b", which
+# prolfqua parses with str2lang(), so whitespace is dropped and every other
+# character that cannot appear in an R name is replaced by "_".
+sanitize_group_levels <- function(x) {
+  sanitized <- gsub("[^[:alnum:]_.]", "_", gsub("[[:space:]]", "", x))
+  levels <- unique(data.frame(level = x, sanitized = sanitized))
+  clashing <- levels$level[levels$sanitized %in% levels$sanitized[duplicated(levels$sanitized)]]
+  if (length(clashing) > 0) {
+    stop(
+      "Group levels ",
+      toString(paste0("'", clashing, "'")),
+      " become identical once characters not allowed in group names are replaced; rename them.",
+      call. = FALSE
+    )
+  }
+  sanitized
+}
+
 #' read dataset file in csv, tsv or xlsx format
 #' @param file_path path to csv, tsv, or xlsx file
 #' @return A data frame read from \code{file_path}.
@@ -203,10 +221,13 @@ AnnotationProcessor <- R6::R6Class(
       annot <- if (inherits(dsf, "data.frame")) dsf else read_table_data(dsf)
       annot <- data.frame(lapply(annot, as.character), check.names = FALSE)
       self$check_annotation(annot)
-      res <- private$dataset_set_factors(annot)
+      # A design with more contrasts than samples ends in rows without a file that carry only a contrast.
+      file_col <- private$find_cols(annot, self$file_pattern)[1]
+      is_sample <- !is.na(annot[[file_col]]) & trimws(annot[[file_col]]) != ""
+      res <- private$dataset_set_factors(annot[is_sample, , drop = FALSE])
       if (!self$QC) {
         res$contrasts <- self$extract_contrasts(
-          res$annot,
+          dplyr::bind_rows(res$annot, annot[!is_sample, , drop = FALSE]),
           group = res$atable$factors[[private$primary_factor_key()]]
         )
       }
@@ -223,7 +244,8 @@ AnnotationProcessor <- R6::R6Class(
           !!factor_key := starts_with(group, ignore.case = TRUE),
           control = starts_with("control", ignore.case = TRUE)
         ) |>
-        dplyr::distinct()
+        dplyr::distinct() |>
+        dplyr::filter(!is.na(.data[[factor_key]]))
       logger::log_info("levels: ", paste(levels, collapse = " "))
       if (length(levels[[factor_key]]) <= 1) {
         logger::log_error("not enough group levels to make comparisons.")
@@ -380,8 +402,7 @@ AnnotationProcessor <- R6::R6Class(
       # factor is never all-NA (which crashes the missingness heatmap).
       vals <- as.character(annot[[groupingVAR]])
       vals[is.na(vals) | trimws(vals) == ""] <- "NA"
-      vals <- gsub("[[:space:]]", "", vals)
-      annot[[groupingVAR]] <- gsub("[-\\+\\/\\*\\(\\)]", "_", vals)
+      annot[[groupingVAR]] <- sanitize_group_levels(vals)
       atable$factors[[private$primary_factor_key()]] <- groupingVAR
       atable$factor_depth <- 1
       annot
