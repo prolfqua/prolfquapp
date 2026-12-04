@@ -823,12 +823,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../man/transform_lfqdata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">transform_lfqdata</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../man/validate_prolfquapp_anndata.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">validate_prolfquapp_anndata</span></a>
   </div>
@@ -1217,13 +1211,10 @@ Whether to make a deep clone.
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://prolfqua.github.io/prolfquapp/">"prolfquapp"</a></span><span class="op">)</span></span>
 <span></span>
 <span></span>
-<span><span class="va">istar</span> <span class="op">&lt;-</span> <span class="fu">prolfqua</span><span class="fu">::</span><span class="fu"><a href="https://fgcz.github.io/prolfqua/reference/sim_lfq_data_peptide_config.html">sim_lfq_data_peptide_config</a></span><span class="op">(</span>n_proteins <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="va">istar</span> <span class="op">&lt;-</span> <span class="fu">prolfqua</span><span class="fu">::</span><span class="fu"><a href="https://fgcz.github.io/prolfqua/reference/sim_lfq_data.html">sim_lfq_data</a></span><span class="op">(</span>level <span class="op">=</span> <span class="st">"peptide"</span>, n_proteins <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
 <span><span class="va">lfq0</span> <span class="op">&lt;-</span> <span class="fu">prolfqua</span><span class="fu">::</span><span class="va"><a href="https://fgcz.github.io/prolfqua/reference/LFQData.html">LFQData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">istar</span><span class="op">$</span><span class="va">data</span>, <span class="va">istar</span><span class="op">$</span><span class="va">config</span><span class="op">)</span></span>
 <span><span class="va">xd1</span> <span class="op">&lt;-</span> <span class="fu">prolfqua</span><span class="fu">::</span><span class="fu"><a href="https://fgcz.github.io/prolfqua/reference/nr_children_experiment.html">nr_children_experiment</a></span><span class="op">(</span><span class="va">lfq0</span><span class="op">$</span><span class="fu">data_long</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfq0</span><span class="op">$</span><span class="fu">response</span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="va">lfq0</span><span class="op">$</span><span class="fu">relevant_hierarchy_keys</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfq0</span><span class="op">$</span><span class="fu">file_name</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfq0</span><span class="op">$</span><span class="fu">nr_children_col</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">xd2</span> <span class="op">&lt;-</span> <span class="fu">prolfqua</span><span class="fu">::</span><span class="fu"><a href="https://fgcz.github.io/prolfqua/reference/nr_features_experiment.html">nr_features_experiment</a></span><span class="op">(</span><span class="va">lfq0</span><span class="op">$</span><span class="fu">data_long</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfq0</span><span class="op">$</span><span class="fu">hierarchy_keys</span><span class="op">(</span><span class="op">)</span>,</span>
-<span>  <span class="va">lfq0</span><span class="op">$</span><span class="fu">relevant_hierarchy_keys</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">xd1</span><span class="op">$</span><span class="va">nr_child_exp</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -1242,11 +1233,6 @@ Whether to make a deep clone.
 <span></span>
 <span><span class="va">addannot</span> <span class="op">&lt;-</span> <span class="va">addannot</span> <span class="op">|&gt;</span> <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate.html">separate</a></span><span class="op">(</span><span class="va">protein_Id</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"cleanID"</span>, <span class="cn">NA</span><span class="op">)</span>, remove <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co"># ProteinAnnotation$debug("initialize")</span></span>
-<span><span class="co"># debug(nr_obs_sample)</span></span>
-<span><span class="va">xd4</span> <span class="op">&lt;-</span> <span class="fu">prolfqua</span><span class="fu">::</span><span class="fu"><a href="https://fgcz.github.io/prolfqua/reference/nr_obs_sample.html">nr_obs_sample</a></span><span class="op">(</span><span class="va">lfqdata</span><span class="op">$</span><span class="fu">data_long</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfqdata</span><span class="op">$</span><span class="fu">response</span><span class="op">(</span><span class="op">)</span>,</span>
-<span>  <span class="va">lfqdata</span><span class="op">$</span><span class="fu">relevant_hierarchy_keys</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfqdata</span><span class="op">$</span><span class="fu">file_name</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfqdata</span><span class="op">$</span><span class="fu">nr_children_col</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">xd3</span> <span class="op">&lt;-</span> <span class="fu">prolfqua</span><span class="fu">::</span><span class="fu"><a href="https://fgcz.github.io/prolfqua/reference/nr_features_experiment.html">nr_features_experiment</a></span><span class="op">(</span><span class="va">lfqdata</span><span class="op">$</span><span class="fu">data_long</span><span class="op">(</span><span class="op">)</span>, <span class="va">lfqdata</span><span class="op">$</span><span class="fu">hierarchy_keys</span><span class="op">(</span><span class="op">)</span>,</span>
-<span>  <span class="va">lfqdata</span><span class="op">$</span><span class="fu">relevant_hierarchy_keys</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">pannot</span> <span class="op">&lt;-</span> <span class="va"><a href="https://prolfqua.github.io/prolfquapp/man/ProteinAnnotation.html">ProteinAnnotation</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">lfqdata</span>,</span>
 <span>  <span class="va">addannot</span>,</span>

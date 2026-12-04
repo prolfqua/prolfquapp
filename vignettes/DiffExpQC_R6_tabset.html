@@ -5163,12 +5163,6 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../man/transform_lfqdata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">transform_lfqdata</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../man/validate_prolfquapp_anndata.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">validate_prolfquapp_anndata</span></a>
   </div>
@@ -5283,7 +5277,7 @@ window.Quarto = {
 
 
 </header><div class="cell" data-layout-align="center">
-<div id="fgcz-report-metadata" hidden data-project-id="3000" data-order-id="6200" data-workunit-id="23000" data-generated-by="runner" data-generated-at="2026-12-04 10:04:21 UTC">
+<div id="fgcz-report-metadata" hidden data-project-id="3000" data-order-id="6200" data-workunit-id="23000" data-generated-by="runner" data-generated-at="2026-12-04 22:04:55 UTC">
 
 </div>
 </div>
@@ -5462,7 +5456,7 @@ Table 2: Compact report provenance, including the source input-data reference.
 </tr>
 <tr class="even">
 <td style="text-align: left;">Created at</td>
-<td style="text-align: left;">2026-12-04 10:04:21 UTC</td>
+<td style="text-align: left;">2026-12-04 22:04:55 UTC</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Input data</td>
@@ -5517,7 +5511,7 @@ loaded via a namespace (and not attached):
  [5] arrow_26.0.1.1              S7_1.0.0                   
  [7] prolfquasaint_0.99.0        fastmap_1.2.0              
  [9] digest_0.6.39               mime_0.13                  
-[11] lifecycle_1.0.5             prolfqua_1.9.13            
+[11] lifecycle_1.0.5             prolfqua_1.10.0            
 [13] dtplyr_1.3.3                statmod_1.5.2              
 [15] magrittr_2.0.5              compiler_4.6.2             
 [17] progress_1.2.3              rlang_1.3.0                
@@ -7797,95 +7791,94 @@ box-decoration-break: clone; -webkit-box-decoration-break: clone;
 <span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">axis.text.x =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
 <span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>lfqData <span class="ot">&lt;-</span> dea<span class="sc">$</span>lfq_data_raw</span>
-<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> lfqData<span class="sc">$</span><span class="fu">get_Transformer</span>()</span>
-<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>tmp <span class="ot">&lt;-</span> tr<span class="sc">$</span><span class="fu">log2</span>()<span class="sc">$</span>lfq</span>
-<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>stback <span class="ot">&lt;-</span> tmp<span class="sc">$</span><span class="fu">get_Stats</span>()</span>
-<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>pB <span class="ot">&lt;-</span> stback<span class="sc">$</span><span class="fu">violin</span>() <span class="sc">+</span></span>
-<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;B&quot;</span>) <span class="sc">+</span></span>
-<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">axis.text.x =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(pA, pB, pC, <span class="at">nrow =</span> <span class="dv">1</span>)</span>
-<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>@tbl-cv shows the median CV and SD values for all groups and across all samples (<span class="in">`all`</span>).</span>
-<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cv</span></span>
-<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Median (50th-percentile) coefficient of variation (CV, from non-normalized data) and standard deviation (SD) for log2-transformed (sd_log2) and normalized (sd) data, per group and across all samples (all).&quot;</span></span>
-<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>resR <span class="ot">&lt;-</span> stR<span class="sc">$</span><span class="fu">stats_quantiles</span>()</span>
-<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> st<span class="sc">$</span><span class="fu">stats_quantiles</span>()</span>
-<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a>reslog2 <span class="ot">&lt;-</span> stback<span class="sc">$</span><span class="fu">stats_quantiles</span>()</span>
-<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>C <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>  <span class="at">CV =</span> resR<span class="sc">$</span>wide <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(probs <span class="sc">==</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">digits =</span> <span class="dv">2</span>),</span>
-<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd_log2 =</span> reslog2<span class="sc">$</span>wide <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(probs <span class="sc">==</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">digits =</span> <span class="dv">2</span>),</span>
-<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd =</span> res<span class="sc">$</span>wide <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(probs <span class="sc">==</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span>
-<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a>C <span class="ot">&lt;-</span> C <span class="sc">|&gt;</span></span>
-<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">what =</span> <span class="fu">c</span>(<span class="st">&quot;CV&quot;</span>, <span class="st">&quot;sd_log2&quot;</span>, <span class="st">&quot;sd&quot;</span>), <span class="at">.before =</span> <span class="dv">1</span>)</span>
-<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a>C<span class="sc">$</span>probs <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(C)</span>
-<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="fu"># Differential Expression</span></span>
-<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>Most proteins in a dataset are usually not differentially expressed; therefore, differences between the two groups should be centered close to zero. @fig-fc-density shows the distribution of group differences for all proteins. Ideally, the median of this distribution (red line) should be close to zero (green line). If the median and mode of the difference distribution are non-zero, this should be considered when interpreting the differential expression results.</span>
-<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a>Panel B in @fig-fc-density shows the distribution of p-values for all proteins. If the null hypothesis is true, p-values should be approximately uniformly distributed. A subset of differentially expressed proteins produces a higher frequency of small p-values. A higher frequency of large p-values close to 1 can indicate that the linear model does not describe the variance of the data well, for example because of outliers or an unmodeled source of variability.</span>
-<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-fc-density</span></span>
-<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Differential expression diagnostic distributions. Panel A: differences between groups for all proteins. The red dotted line marks the median fold change; the green line marks the expected median fold change. Panel B: histogram of p-values for all proteins.&quot;</span></span>
-<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
-<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: &quot;600px&quot;</span></span>
-<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>cpl <span class="ot">&lt;-</span> dea<span class="sc">$</span>contrast_results[[dea<span class="sc">$</span>default_model]]<span class="sc">$</span><span class="fu">get_Plotter</span>(</span>
-<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a>  <span class="at">fc_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>diff_threshold,</span>
-<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>  <span class="at">fdr_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>FDR_threshold)</span>
-<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">histogram_diff</span>() <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;A&quot;</span>)</span>
-<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">histogram</span>()<span class="sc">$</span>p.value <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;B&quot;</span>)</span>
-<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(p1, p2)</span>
-<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a>The MA plot in @fig-ma helps identify whether large fold changes are concentrated among high- or low-abundance proteins. Panel A shows the group difference (y-axis) as a function of average protein abundance (x-axis). The observed fold change should not depend on protein abundance. Panel B shows the same group difference against the rank of average protein abundance.</span>
-<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-ma</span></span>
-<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;MA plot diagnostics. Panel A: group difference versus average protein abundance. Panel B: group difference versus the rank of average protein abundance.&quot;</span></span>
-<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
-<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
-<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: &quot;600px&quot;</span></span>
-<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>cpl <span class="ot">&lt;-</span> dea<span class="sc">$</span>contrast_results[[dea<span class="sc">$</span>default_model]]<span class="sc">$</span><span class="fu">get_Plotter</span>(</span>
-<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>  <span class="at">fc_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>diff_threshold,</span>
-<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>  <span class="at">fdr_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>FDR_threshold)</span>
-<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a>ppb <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">ma_plot</span>(<span class="at">rank =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;A&quot;</span>)</span>
-<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>ppc <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">ma_plot</span>(<span class="at">fc =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>diff_threshold, <span class="at">rank =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;B&quot;</span>)</span>
-<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(ppb, ppc, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
-<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a><span class="fu"># Session Info</span></span>
-<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a>::: {.panel-tabset}</span>
-<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a><span class="fu">## Report provenance</span></span>
-<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-report-metadata</span></span>
-<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Compact report provenance, including the source input-data reference.&quot;</span></span>
-<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(prolfquapp<span class="sc">:::</span><span class="fu">.report_provenance_table</span>(report_metadata))</span>
-<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="fu">## R session info</span></span>
-<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-info}</span></span>
-<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
-<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>tmp <span class="ot">&lt;-</span> prolfqua<span class="sc">::</span><span class="fu">transform_lfqdata</span>(lfqData, <span class="st">&quot;log2&quot;</span>)</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>stback <span class="ot">&lt;-</span> tmp<span class="sc">$</span><span class="fu">get_Stats</span>()</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>pB <span class="ot">&lt;-</span> stback<span class="sc">$</span><span class="fu">violin</span>() <span class="sc">+</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;B&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">axis.text.x =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(pA, pB, pC, <span class="at">nrow =</span> <span class="dv">1</span>)</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>@tbl-cv shows the median CV and SD values for all groups and across all samples (<span class="in">`all`</span>).</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cv</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Median (50th-percentile) coefficient of variation (CV, from non-normalized data) and standard deviation (SD) for log2-transformed (sd_log2) and normalized (sd) data, per group and across all samples (all).&quot;</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>resR <span class="ot">&lt;-</span> stR<span class="sc">$</span><span class="fu">stats_quantiles</span>()</span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> st<span class="sc">$</span><span class="fu">stats_quantiles</span>()</span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>reslog2 <span class="ot">&lt;-</span> stback<span class="sc">$</span><span class="fu">stats_quantiles</span>()</span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a>C <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>  <span class="at">CV =</span> resR<span class="sc">$</span>wide <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(probs <span class="sc">==</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">digits =</span> <span class="dv">2</span>),</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd_log2 =</span> reslog2<span class="sc">$</span>wide <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(probs <span class="sc">==</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">digits =</span> <span class="dv">2</span>),</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd =</span> res<span class="sc">$</span>wide <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(probs <span class="sc">==</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>C <span class="ot">&lt;-</span> C <span class="sc">|&gt;</span></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">what =</span> <span class="fu">c</span>(<span class="st">&quot;CV&quot;</span>, <span class="st">&quot;sd_log2&quot;</span>, <span class="st">&quot;sd&quot;</span>), <span class="at">.before =</span> <span class="dv">1</span>)</span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a>C<span class="sc">$</span>probs <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(C)</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="fu"># Differential Expression</span></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a>Most proteins in a dataset are usually not differentially expressed; therefore, differences between the two groups should be centered close to zero. @fig-fc-density shows the distribution of group differences for all proteins. Ideally, the median of this distribution (red line) should be close to zero (green line). If the median and mode of the difference distribution are non-zero, this should be considered when interpreting the differential expression results.</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a>Panel B in @fig-fc-density shows the distribution of p-values for all proteins. If the null hypothesis is true, p-values should be approximately uniformly distributed. A subset of differentially expressed proteins produces a higher frequency of small p-values. A higher frequency of large p-values close to 1 can indicate that the linear model does not describe the variance of the data well, for example because of outliers or an unmodeled source of variability.</span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-fc-density</span></span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Differential expression diagnostic distributions. Panel A: differences between groups for all proteins. The red dotted line marks the median fold change; the green line marks the expected median fold change. Panel B: histogram of p-values for all proteins.&quot;</span></span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: &quot;600px&quot;</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>cpl <span class="ot">&lt;-</span> dea<span class="sc">$</span>contrast_results[[dea<span class="sc">$</span>default_model]]<span class="sc">$</span><span class="fu">get_Plotter</span>(</span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>  <span class="at">fc_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>diff_threshold,</span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a>  <span class="at">fdr_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>FDR_threshold)</span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">histogram_diff</span>() <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;A&quot;</span>)</span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">histogram</span>()<span class="sc">$</span>p.value <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;B&quot;</span>)</span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(p1, p2)</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>The MA plot in @fig-ma helps identify whether large fold changes are concentrated among high- or low-abundance proteins. Panel A shows the group difference (y-axis) as a function of average protein abundance (x-axis). The observed fold change should not depend on protein abundance. Panel B shows the same group difference against the rank of average protein abundance.</span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-ma</span></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;MA plot diagnostics. Panel A: group difference versus average protein abundance. Panel B: group difference versus the rank of average protein abundance.&quot;</span></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 8</span></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 5</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: &quot;600px&quot;</span></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>cpl <span class="ot">&lt;-</span> dea<span class="sc">$</span>contrast_results[[dea<span class="sc">$</span>default_model]]<span class="sc">$</span><span class="fu">get_Plotter</span>(</span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>  <span class="at">fc_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>diff_threshold,</span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>  <span class="at">fdr_threshold =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>FDR_threshold)</span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>ppb <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">ma_plot</span>(<span class="at">rank =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;A&quot;</span>)</span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a>ppc <span class="ot">&lt;-</span> cpl<span class="sc">$</span><span class="fu">ma_plot</span>(<span class="at">fc =</span> cfg<span class="sc">$</span>processing_options<span class="sc">$</span>diff_threshold, <span class="at">rank =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">&quot;B&quot;</span>)</span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>gridExtra<span class="sc">::</span><span class="fu">grid.arrange</span>(ppb, ppc, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="fu"># Session Info</span></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a>::: {.panel-tabset}</span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="fu">## Report provenance</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-report-metadata</span></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Compact report provenance, including the source input-data reference.&quot;</span></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(prolfquapp<span class="sc">:::</span><span class="fu">.report_provenance_table</span>(report_metadata))</span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a><span class="fu">## R session info</span></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-info}</span></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
