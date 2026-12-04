@@ -18,7 +18,7 @@ One plot per element of the modelled hierarchy level (e.g. protein); a finer lev
 \examples{
 
 
-xd <- prolfqua::sim_lfq_data_protein_config(with_missing = FALSE, paired = TRUE)
+xd <- prolfqua::sim_lfq_data(with_missing = FALSE, paired = TRUE)
 xd <- prolfqua::LFQData$new(xd$data, xd$config)
 xa <- prolfquapp::writeLinesPaired(xd)
 xa[[1]]

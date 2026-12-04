@@ -227,7 +227,7 @@ run_qc_preprocess <- function(
 .build_nested_deanalyse <- function(data_prep, config, contrasts, default_model) {
   lfq_peptide <- data_prep$lfq_data_peptide$get_copy()
   lfq_peptide$set_config_value("hierarchy_depth", 1)
-  lfq_model <- prolfquapp::transform_lfqdata(lfq_peptide, method = config$processing_options$transform)
+  lfq_model <- prolfqua::transform_lfqdata(lfq_peptide, method = config$processing_options$transform)
   report_prep <- prolfquapp::ProteinDataPrep$new(lfq_peptide$get_copy(), data_prep$rowAnnot, config)
   report_prep$aggregate()
   report_prep$transform_data()

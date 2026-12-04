@@ -429,7 +429,7 @@ raw_violin <- safe_plot(
   "Could not draw raw CV violin plot."
 ) +
   ggplot2::labs(y = "CV")
-log2_raw <- reader$lfq_raw$get_Transformer()$log2()$lfq
+log2_raw <- prolfqua::transform_lfqdata(reader$lfq_raw, "log2")
 log2_raw_violin <- safe_plot(
   log2_raw$get_Stats()$violin(),
   "Could not draw log2 raw SD violin plot."

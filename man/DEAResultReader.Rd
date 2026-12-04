@@ -9,7 +9,7 @@ written by [DEAReportGenerator]: the raw, transformed and (for
 \code{lm_impute}) imputed \code{prolfqua::LFQData}, the feature and sample
 annotation, the per-feature imputation summary, the contrast table with the
 column names the modelling backend produced, and a
-\code{prolfqua::ContrastsTable} carrying the backend's
+contrast object from \code{prolfqua::contrasts_table()} carrying the backend's
 \code{prolfqua::ContrastConfiguration}. Every table is keyed by the
 artifact's \code{feature_keys}. Accepts a \code{SummarizedExperiment}, an
 \code{anndataR} AnnData, or a path to an \code{.rds} or \code{.h5ad} file.
@@ -54,7 +54,7 @@ imputation block}
 
     \item{\code{contrast_table}}{all contrasts stacked into one tibble}
 
-    \item{\code{contrasts}}{\code{prolfqua::ContrastsTable} over
+    \item{\code{contrasts}}{contrast object from \code{prolfqua::contrasts_table()} over
 \code{contrast_table}, or \code{NULL} when the artifact holds no
 usable contrast results}
 

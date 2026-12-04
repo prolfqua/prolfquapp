@@ -53,7 +53,7 @@ QC_generator <- R6::R6Class(
     #' @return VSN-transformed peptide LFQData
     get_peptides_transformed = function() {
       if (is.null(self$lfqdata_peptide_transformed)) {
-        self$lfqdata_peptide_transformed <- prolfquapp::transform_lfqdata(self$lfqdata, method = "vsn")
+        self$lfqdata_peptide_transformed <- prolfqua::transform_lfqdata(self$lfqdata, method = "vsn")
       }
       invisible(self$lfqdata_peptide_transformed)
     },
@@ -89,7 +89,7 @@ QC_generator <- R6::R6Class(
     #' @return VSN-transformed protein LFQData
     get_prot_transformed = function() {
       if (is.null(self$lfqdata_prot_transformed)) {
-        self$lfqdata_prot_transformed <- prolfquapp::transform_lfqdata(self$get_prot_data(), method = "vsn")
+        self$lfqdata_prot_transformed <- prolfqua::transform_lfqdata(self$get_prot_data(), method = "vsn")
       }
       invisible(self$lfqdata_prot_transformed)
     },

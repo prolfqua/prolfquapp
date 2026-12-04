@@ -32,9 +32,9 @@ add_RevCon <- function(
 #'
 sim_data_protAnnot <- function(Nprot = 100, PROTEIN = FALSE) {
   istar <- if (PROTEIN) {
-    prolfqua::sim_lfq_data_protein_config(n_proteins = Nprot)
+    prolfqua::sim_lfq_data(n_proteins = Nprot)
   } else {
-    prolfqua::sim_lfq_data_peptide_config(n_proteins = Nprot)
+    prolfqua::sim_lfq_data(level = "peptide", n_proteins = Nprot)
   }
   lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
   tmp_data <- lfqdata$data_long()
@@ -120,13 +120,10 @@ sim_data_protAnnot <- function(Nprot = 100, PROTEIN = FALSE) {
 #' @family LFQData
 #' @examples
 #'
-#' istar <- prolfqua::sim_lfq_data_peptide_config(n_proteins = 100)
+#' istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 100)
 #' lfq0 <- prolfqua::LFQData$new(istar$data, istar$config)
 #' xd1 <- prolfqua::nr_children_experiment(lfq0$data_long(), lfq0$response(),
 #'   lfq0$relevant_hierarchy_keys(), lfq0$file_name(), lfq0$nr_children_col())
-#'
-#' xd2 <- prolfqua::nr_features_experiment(lfq0$data_long(), lfq0$hierarchy_keys(),
-#'   lfq0$relevant_hierarchy_keys())
 #' xd1$nr_child_exp |> table()
 #'
 #' lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
@@ -141,11 +138,6 @@ sim_data_protAnnot <- function(Nprot = 100, PROTEIN = FALSE) {
 #'
 #' addannot <- addannot |> tidyr::separate(protein_Id, c("cleanID", NA), remove = FALSE)
 #' # ProteinAnnotation$debug("initialize")
-#' # debug(nr_obs_sample)
-#' xd4 <- prolfqua::nr_obs_sample(lfqdata$data_long(), lfqdata$response(),
-#'   lfqdata$relevant_hierarchy_keys(), lfqdata$file_name(), lfqdata$nr_children_col())
-#' xd3 <- prolfqua::nr_features_experiment(lfqdata$data_long(), lfqdata$hierarchy_keys(),
-#'   lfqdata$relevant_hierarchy_keys())
 #'
 #' pannot <- ProteinAnnotation$new(lfqdata,
 #'   addannot,
@@ -418,10 +410,48 @@ dataset_protein_annot <- function(
   message("uniprot database : ", UNIPROT)
 
   if (UNIPROT) {
-    prot_annot <- prolfqua::get_uniprot_id_from_fasta_header(prot_annot, idcolumn = proteinID_column) |>
+    prot_annot <- get_uniprot_id_from_fasta_header(prot_annot, idcolumn = proteinID_column) |>
       dplyr::rename(IDcolumn = "UniprotID")
   } else {
     prot_annot$IDcolumn <- prot_annot[[proteinID_column]]
   }
   prot_annot
+}
+
+#' Extract UniProt accessions from FASTA headers
+#'
+#' Parses UniProt FASTA headers such as `sp|P12345|PROT1_HUMAN` in `idcolumn` and adds the accession as the
+#' column `UniprotID`; identifiers that are not FASTA headers get `NA`.
+#' @param df data.frame
+#' @param idcolumn column with the FASTA headers
+#' @return `df` with the column `UniprotID`
+#' @noRd
+get_uniprot_id_from_fasta_header <- function(df, idcolumn = "protein_Id") {
+  map <- df |>
+    dplyr::select(dplyr::all_of(idcolumn)) |>
+    dplyr::distinct() |>
+    dplyr::filter(grepl(pattern = "^[a-z_]{2,7}\\|", .data[[idcolumn]])) |>
+    tidyr::separate_wider_delim(
+      dplyr::all_of(idcolumn),
+      delim = "_",
+      names = c("begin", "end"),
+      too_few = "align_start",
+      too_many = "drop",
+      cols_remove = FALSE
+    ) |>
+    tidyr::separate_wider_delim(
+      "begin",
+      delim = "|",
+      names = c("prefix", "UniprotID", "Symbol"),
+      too_few = "align_start",
+      too_many = "drop"
+    ) |>
+    dplyr::select(dplyr::all_of(c(idcolumn, "UniprotID")))
+  if (nrow(map) > 0) {
+    res <- dplyr::right_join(map, df, by = idcolumn, relationship = "one-to-many")
+  } else {
+    warning("No SwissProt (sp) or TrEMBL (tr) IDs were extracted.")
+    res <- df
+  }
+  res
 }

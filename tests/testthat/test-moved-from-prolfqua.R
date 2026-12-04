@@ -24,7 +24,7 @@ test_that("copying a package file returns its new path", {
 })
 
 test_that("separate_hierarchy splits hierarchy keys at the separator into their configured columns", {
-  bb <- prolfqua::sim_lfq_data_peptide_config(n_proteins = 3)
+  bb <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 3)
   lfq <- prolfqua::LFQData$new(bb$data, bb$config)
   config <- lfq$get_config()$clone(deep = TRUE)
   data <- lfq$data_long()

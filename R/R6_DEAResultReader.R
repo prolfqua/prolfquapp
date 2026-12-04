@@ -18,7 +18,7 @@
 #' \code{lm_impute}) imputed \code{prolfqua::LFQData}, the feature and sample
 #' annotation, the per-feature imputation summary, the contrast table with the
 #' column names the modelling backend produced, and a
-#' \code{prolfqua::ContrastsTable} carrying the backend's
+#' contrast object from \code{prolfqua::contrasts_table()} carrying the backend's
 #' \code{prolfqua::ContrastConfiguration}. Every table is keyed by the
 #' artifact's \code{feature_keys}. Accepts a \code{SummarizedExperiment}, an
 #' \code{anndataR} AnnData, or a path to an \code{.rds} or \code{.h5ad} file.
@@ -63,7 +63,7 @@ DEAResultReader <- R6::R6Class(
     imputation = NULL,
     #' @field contrast_table all contrasts stacked into one tibble
     contrast_table = NULL,
-    #' @field contrasts \code{prolfqua::ContrastsTable} over
+    #' @field contrasts contrast object from \code{prolfqua::contrasts_table()} over
     #'   \code{contrast_table}, or \code{NULL} when the artifact holds no
     #'   usable contrast results
     contrasts = NULL,
@@ -123,7 +123,7 @@ DEAResultReader <- R6::R6Class(
       if (
         self$has_roles(self$contrast_config$contrast_col, self$contrast_config$effect_col, self$contrast_config$fdr_col)
       ) {
-        self$contrasts <- prolfqua::ContrastsTable$new(
+        self$contrasts <- prolfqua::contrasts_table(
           self$contrast_table,
           subject_id = self$subject_id,
           model_name = self$metadata$default_model %||% "SummarizedExperiment"

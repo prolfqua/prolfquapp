@@ -6,7 +6,7 @@
 #' @export
 #'
 #' @examples
-#' pep <- prolfqua::sim_lfq_data_peptide_config(n_proteins = 100)
+#' pep <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 100)
 #' pep <- prolfqua::LFQData$new(pep$data, pep$config)
 #' pA <- data.frame(protein_Id = unique(pep$data_long()$protein_Id))
 #' pA <- pA |> dplyr::mutate(fasta.annot = paste0(pA$protein_Id, "_description"))
@@ -91,14 +91,13 @@ ProteinDataPrep <- R6::R6Class(
         self$aggregator$aggregate()
         self$lfq_data <- self$aggregator$lfq_agg
       } else if (agg_method == "rlm" || agg_method == "medpolish") {
-        transformed_peptide <- lfqdata_peptide$get_Transformer()$intensity_array(log)$lfq
+        transformed_peptide <- prolfqua::transform_response(lfqdata_peptide, log)
         self$aggregator <- transformed_peptide$get_Aggregator(agg_method)
         self$aggregator$aggregate()
 
-        self$lfq_data <- self$aggregator$lfq_agg$get_Transformer()$intensity_array(exp, force = TRUE)$lfq
-        self$lfq_data$is_transformed(FALSE)
+        self$lfq_data <- prolfqua::transform_response(self$aggregator$lfq_agg, exp, transformed = FALSE)
       } else if (agg_method == "limpa") {
-        self$aggregator <- prolfqua::AggregateLimpa$new(lfqdata_peptide, "protein")
+        self$aggregator <- lfqdata_peptide$get_Aggregator("limpa", prefix = "protein")
         self$lfq_data <- self$aggregator$aggregate()
       } else {
         logger::log_warn("no such aggregator {agg_method}.")
@@ -126,35 +125,20 @@ ProteinDataPrep <- R6::R6Class(
     #' Transform and normalize protein-level data
     transform_data = function() {
       po <- self$prolfq_app_config$processing_options
-      transformed <- prolfquapp::transform_lfqdata(self$lfq_data, method = po$transform)
+      transformed <- prolfqua::transform_lfqdata(self$lfq_data, method = po$transform)
 
       internal <- po$internal
       if (length(internal) > 0) {
         x <- transformed$hierarchy()
         x <- x[x[[1]] %in% internal, , drop = FALSE]
-        # Nested analyses also prepare protein abundances for their reports.
-        if (po$transform %in% c("none", "log2") && !identical(prolfqua::lookup_facade(po$model)$needs, "nested")) {
-          sample_name <- transformed$sample_name()
-          samples <- unique(as.character(transformed$data_long()[[sample_name]]))
-          reference <- transformed$get_subset(x)$data_long()
-          values_by_sample <- split(
-            reference[[transformed$response()]],
-            factor(reference[[sample_name]], levels = samples)
-          )
-          offsets <- vapply(values_by_sample, function(values) stats::median(values[is.finite(values)]), numeric(1))
-          missing_samples <- names(offsets)[!is.finite(offsets)]
-          if (length(missing_samples) > 0) {
-            stop(
-              "Internal calibration found no finite reference intensity for samples: ",
-              paste(missing_samples, collapse = ", "),
-              call. = FALSE
-            )
-          }
-          transformed <- transformed$get_Transformer()$subtract_sample_offsets(offsets)$lfq
-        } else if (nrow(x) == 0) {
+        if (nrow(x) == 0) {
           warning("not in list : ", paste(internal, collapse = ","))
         } else {
-          transformed <- transformed$get_Transformer()$center_to_reference(transformed$get_subset(x))$lfq
+          transformed <- prolfqua::transform_lfqdata(
+            transformed,
+            "center_to_reference",
+            reference = transformed$get_subset(x)
+          )
         }
       }
 
@@ -167,7 +151,7 @@ ProteinDataPrep <- R6::R6Class(
     #' @description
     #' Transform peptide-level data (for nested facades like lmer/ropeca)
     transform_peptide_data = function() {
-      transformed <- prolfquapp::transform_lfqdata(
+      transformed <- prolfqua::transform_lfqdata(
         self$lfq_data_peptide,
         method = self$prolfq_app_config$processing_options$transform
       )

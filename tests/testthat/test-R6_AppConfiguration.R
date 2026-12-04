@@ -42,10 +42,11 @@ test_that("set_list_to_R6 returns the (mutated) R6 object invisibly", {
 })
 
 test_that("make_DEA_config_R6 offers only aggregations and normalizations the pipeline runs", {
-  expect_true(all(
-    eval(formals(prolfquapp::make_DEA_config_R6)$Normalization) %in%
-      eval(formals(prolfquapp::transform_lfqdata)$method)
-  ))
+  sim <- prolfqua::sim_lfq_data(n_proteins = 100, with_missing = FALSE)
+  lfq <- prolfqua::LFQData$new(sim$data, sim$config)
+  for (method in eval(formals(prolfquapp::make_DEA_config_R6)$Normalization)) {
+    expect_true(suppressMessages(prolfqua::transform_lfqdata(lfq, method))$is_transformed(), info = method)
+  }
   cfg <- prolfquapp::make_DEA_config_R6(aggregation = "topN")
   expect_equal(cfg$processing_options$aggregate, "topN")
   expect_error(prolfquapp::make_DEA_config_R6(aggregation = "top3"), "should be one of")

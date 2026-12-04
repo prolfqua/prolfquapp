@@ -6,7 +6,7 @@
 #' @export
 #' @examples
 #'
-#' xx <- prolfqua::sim_lfq_data_peptide_config()
+#' xx <- prolfqua::sim_lfq_data(level = "peptide")
 #' lfqdata <- prolfqua::LFQData$new(xx$data, xx$config)
 #' aggregated <- aggregate_data(lfqdata, agg_method = "medpolish")
 #' aggregated$response()
@@ -31,11 +31,10 @@ aggregate_data <- function(
     aggregator$aggregate()
     lfqdata <- aggregator$lfq_agg
   } else {
-    transformed <- lfqdata$get_Transformer()$intensity_array(log)$lfq
+    transformed <- prolfqua::transform_response(lfqdata, log)
     aggregator <- transformed$get_Aggregator(agg_method)
     aggregator$aggregate()
-    lfqdata <- aggregator$lfq_agg$get_Transformer()$intensity_array(exp, force = TRUE)$lfq
-    lfqdata$is_transformed(FALSE)
+    lfqdata <- prolfqua::transform_response(aggregator$lfq_agg, exp, transformed = FALSE)
   }
   return(lfqdata)
 }

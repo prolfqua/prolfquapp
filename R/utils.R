@@ -91,7 +91,7 @@ normalize_path <- function(paths, os = .Platform$OS.type) {
 #'   which are added after the key column; keys with too few parts fill from the start
 #' @export
 #' @examples
-#' bb <- prolfqua::sim_lfq_data_protein_config(n_proteins = 3)
+#' bb <- prolfqua::sim_lfq_data(n_proteins = 3)
 #' lfq <- prolfqua::LFQData$new(bb$data, bb$config)
 #' res <- separate_hierarchy(lfq$data_long(), lfq$get_config())
 #' setdiff(colnames(res), colnames(lfq$data_long()))

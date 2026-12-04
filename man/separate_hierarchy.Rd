@@ -21,7 +21,7 @@ prolfqua unites hierarchy columns that are configured as several columns (e.g. `
 hierarchy levels up to `config$hierarchy_depth`.
 }
 \examples{
-bb <- prolfqua::sim_lfq_data_protein_config(n_proteins = 3)
+bb <- prolfqua::sim_lfq_data(n_proteins = 3)
 lfq <- prolfqua::LFQData$new(bb$data, bb$config)
 res <- separate_hierarchy(lfq$data_long(), lfq$get_config())
 setdiff(colnames(res), colnames(lfq$data_long()))

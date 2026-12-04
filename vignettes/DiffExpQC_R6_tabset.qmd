@@ -128,8 +128,7 @@ pC <- st$violin() +
   ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45, hjust = 1))
 
 lfqData <- dea$lfq_data_raw
-tr <- lfqData$get_Transformer()
-tmp <- tr$log2()$lfq
+tmp <- prolfqua::transform_lfqdata(lfqData, "log2")
 stback <- tmp$get_Stats()
 pB <- stback$violin() +
   ggplot2::labs(tag = "B") +

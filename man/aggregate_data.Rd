@@ -18,7 +18,7 @@ dataset transform data
 }
 \examples{
 
-xx <- prolfqua::sim_lfq_data_peptide_config()
+xx <- prolfqua::sim_lfq_data(level = "peptide")
 lfqdata <- prolfqua::LFQData$new(xx$data, xx$config)
 aggregated <- aggregate_data(lfqdata, agg_method = "medpolish")
 aggregated$response()

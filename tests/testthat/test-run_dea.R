@@ -403,13 +403,16 @@ test_that("run_dea orchestrates nested peptide models and report aggregation", {
         files = list(data = "quant.csv", fasta = "database.fasta")
       )
     },
+    ProteinDataPrep = protein_data_prep,
+    DEAnalysePeptideToProtein = deanalyse_peptide_to_protein,
+    .package = "prolfquapp"
+  )
+  local_mocked_bindings(
     transform_lfqdata = function(lfqdata, method) {
       events$transform_method <- method
       transformed_data
     },
-    ProteinDataPrep = protein_data_prep,
-    DEAnalysePeptideToProtein = deanalyse_peptide_to_protein,
-    .package = "prolfquapp"
+    .package = "prolfqua"
   )
 
   result <- prolfquapp::run_dea(
