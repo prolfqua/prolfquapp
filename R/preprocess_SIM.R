@@ -73,7 +73,8 @@ preprocess_SIM <- function(
   tmp_data$protein_Id <- prolfquapp::add_RevCon(tmp_data$protein_Id)
   lfqdata$set_data(tmp_data)
 
-  pids <- grep("^zz|^REV", unique(lfqdata$data_long()$protein_Id), value = TRUE, invert = TRUE)
+  pids <- unique(lfqdata$data_long()$protein_Id)
+  pids <- pids[!prolfqua::is_decoy(pids, pattern_decoys) & !prolfqua::is_contaminant(pids, pattern_contaminants)]
   addannot <- data.frame(protein_Id = pids, description = stringi::stri_rand_strings(length(pids), 13)) |>
     tidyr::separate(protein_Id, c("cleanID", NA), remove = FALSE)
   pannot <- prolfquapp::ProteinAnnotation$new(
