@@ -1,6 +1,6 @@
 # prolfquapp 2.11.2
 
-- Requires prolfqua >= 1.10.0. `transform_lfqdata()` moved to prolfqua and is no longer exported by prolfquapp; use `prolfqua::transform_lfqdata()`.
+- Requires prolfqua >= 1.99.0. `transform_lfqdata()` moved to prolfqua and is no longer exported by prolfquapp; use `prolfqua::transform_lfqdata()`.
 - Internal calibration (`processing_options$internal`) centres every normalization the same way, with prolfqua's `center_to_reference`: the separate offset path for `none` and `log2` with non-nested models is gone. A sample without a finite intensity of the internal proteins still stops the analysis and is named.
 - Withdrawn: the readers fill `qValue` again, not `identification_confidence`, and the `use_identification_confidence` option and the confidence floor are gone, matching prolfqua main; the work continues on a separate development branch.
 - `read_annotation()` reads back annotation files with more contrasts than samples, as prolfqua's `annotation_add_contrasts()` writes them: rows that carry only a contrast are kept as contrasts and are not taken as samples.
