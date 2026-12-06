@@ -220,7 +220,7 @@ read_diann_report <- function(path) {
 #'   readr::read_csv() |>
 #'   prolfquapp::read_annotation(QC = TRUE)
 #' xd <- preprocess_DIANN(x$data, x$fasta, annotation, nr_peptides = 2)
-#' xd$lfqdata$hierarchy_counts()
+#' xd$lfqdata$get_summariser()$hierarchy_counts()
 #' }
 preprocess_DIANN <- function(
   quant_data,

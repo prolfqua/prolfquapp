@@ -103,13 +103,13 @@ test_that(".join_annotation preserves every quant/result row and never multiplie
   x <- data.frame(
     protein_Id = c("P1", "P1", "P2", "P3", "P3"),
     contrast = c("c1", "c2", "c1", "c1", "c2"),
-    diff = 1:5,
+    estimate = 1:5,
     stringsAsFactors = FALSE
   )
   res <- prolfquapp:::.join_annotation(annotation, x, "protein_Id")
   expect_equal(nrow(res), nrow(x)) # no row dropped, no row multiplied
-  expect_true(all(c("description", "contrast", "diff") %in% colnames(res)))
-  expect_equal(sort(res$diff), 1:5)
+  expect_true(all(c("description", "contrast", "estimate") %in% colnames(res)))
+  expect_equal(sort(res$estimate), 1:5)
 })
 
 test_that(".join_annotation keeps result rows lacking annotation (NA enrich)", {
@@ -139,7 +139,7 @@ test_that(".join_annotation propagates protein annotation to every PTM site", {
     protein_Id = c("P1", "P1", "P2"),
     site = c("s1", "s2", "s1"),
     contrast = "c1",
-    diff = c(1, 2, 3),
+    estimate = c(1, 2, 3),
     stringsAsFactors = FALSE
   )
   res <- prolfquapp:::.join_annotation(annotation, x, "protein_Id")
@@ -150,23 +150,23 @@ test_that(".join_annotation propagates protein annotation to every PTM site", {
 })
 
 test_that(".join_annotation never joins on a coincidentally-shared value column", {
-  # `avgAbd` is shared by name but is NOT a hierarchy key -> must not be a join
+  # `avg_abundance` is shared by name but is NOT a hierarchy key -> must not be a join
   # key (else the mismatch would break enrichment). Joins on protein_Id only.
   annotation <- data.frame(
     protein_Id = c("P1", "P2"),
-    avgAbd = c(99, 99),
+    avg_abundance = c(99, 99),
     description = c("a", "b"),
     stringsAsFactors = FALSE
   )
   x <- data.frame(
     protein_Id = c("P1", "P2"),
-    avgAbd = c(1, 2),
-    diff = c(5, 6),
+    avg_abundance = c(1, 2),
+    estimate = c(5, 6),
     stringsAsFactors = FALSE
   )
   res <- prolfquapp:::.join_annotation(annotation, x, "protein_Id")
   expect_equal(nrow(res), 2)
-  # enrichment succeeds despite avgAbd differing (avgAbd was not a join key)
+  # enrichment succeeds despite avg_abundance differing (avg_abundance was not a join key)
   expect_equal(res$description[res$protein_Id == "P1"], "a")
 })
 

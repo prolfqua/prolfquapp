@@ -155,7 +155,7 @@ While the overall number of `r strings[[".analyzed_target_types"]]` can vary wid
 ```{r}
 #| label: tbl-hierarchy-counts
 #| tbl-cap: !expr paste0("Number of ", strings[[".analyzed_target_types"]], " detected across all samples.")
-knitr::kable(data.frame(NR = lfqdata$hierarchy_counts()))
+knitr::kable(data.frame(NR = lfqdata$get_summariser()$hierarchy_counts()))
 ```
 
 ::: {layout="[[50,50]]"}
@@ -166,7 +166,7 @@ knitr::kable(data.frame(NR = lfqdata$hierarchy_counts()))
 #| fig-width: !expr max(8, nrSamples * 0.2)
 #| fig-height: 6
 #| out-width: "450px"
-summarizer <- lfqdata$get_Summariser()
+summarizer <- lfqdata$get_summariser()
 summarizer$plot_hierarchy_counts_sample()
 ```
 
@@ -176,7 +176,7 @@ summarizer$plot_hierarchy_counts_sample()
 #| fig-width: 9
 #| fig-height: 9
 #| out-width: "450px"
-plotter <- lfqdata$get_Plotter()
+plotter <- lfqdata$get_plotter()
 plotter$upset_missing()
 ```
 
@@ -250,7 +250,7 @@ if (show_text) {
 } else {
   dataTransformed <- lfqdata
 }
-plotter_transformed <- dataTransformed$get_Plotter()
+plotter_transformed <- dataTransformed$get_plotter()
 ```
 
 ## Abundance Distributions
@@ -281,7 +281,7 @@ cat("The data were already transformed on import, so only the transformed distri
 #| fig-width: 8
 #| eval: !expr get0("show_text", ifnotfound = FALSE)
 if (plot_density) {
-  raw_intensity <- lfqdata$get_Plotter()$intensity_distribution_density() +
+  raw_intensity <- lfqdata$get_plotter()$intensity_distribution_density() +
     ggplot2::labs(title = "Raw intensities") +
     ggplot2::theme(legend.text = ggplot2::element_text(size = 5))
   transformed_intensity <- plotter_transformed$intensity_distribution_density() +
@@ -296,7 +296,7 @@ if (plot_density) {
     )
   )
 } else {
-  raw_intensity <- lfqdata$get_Plotter()$intensity_distribution_violin() +
+  raw_intensity <- lfqdata$get_plotter()$intensity_distribution_violin() +
     ggplot2::labs(title = "Raw intensities")
   transformed_intensity <- plotter_transformed$intensity_distribution_violin() +
     ggplot2::labs(title = "Transformed intensities")
@@ -341,7 +341,7 @@ cat("The data were already transformed on import, so raw-intensity coefficients 
 moreThanOneSample <- nrow(lfqdata$factors()) > 1
 
 if ( moreThanOneSample ) {
-  stats <- lfqdata$get_Stats()
+  stats <- lfqdata$get_stats()
   if (plot_density) {
     p1 <- stats$density() +
       ggplot2::labs(title = "All quantified targets", x = "CV [%]", y = "density") +
@@ -388,7 +388,7 @@ We applied the `vsn::justvsn` normalization, which removes systematic difference
 #| fig-height: 6
 #| fig-width: 8
 
-st <- dataTransformed$get_Stats()
+st <- dataTransformed$get_stats()
 
 if (plot_density) {
   p1 <- st$density() +
@@ -620,7 +620,7 @@ The per-sample counts plotted in @fig-hierarchy-barplot are tabulated below.
 ```{r}
 #| label: tbl-hierarchy-counts-sample
 #| tbl-cap: !expr paste("Number of quantified", strings[[".analyzed_target_types"]], "per sample.")
-knitr::kable(dataTransformed$get_Summariser()$hierarchy_counts_sample())
+knitr::kable(dataTransformed$get_summariser()$hierarchy_counts_sample())
 ```
 
 # Session Info

@@ -67,8 +67,8 @@ DEAResultReader <- R6::R6Class(
     #'   \code{contrast_table}, or \code{NULL} when the artifact holds no
     #'   usable contrast results
     contrasts = NULL,
-    #' @field subject_id the feature-key columns identifying a contrast subject
-    subject_id = NULL,
+    #' @field feature_id the feature-key columns identifying a contrast feature
+    feature_id = NULL,
     #' @field formula the model formula the DEA fitted, one string, or
     #'   \code{NULL} when the artifact records none
     formula = NULL,
@@ -89,7 +89,7 @@ DEAResultReader <- R6::R6Class(
       }
       self$metadata <- S4Vectors::metadata(self$se)
       row_data <- SummarizedExperiment::rowData(self$se)
-      self$subject_id <- as.character(unlist(self$metadata$feature_keys, use.names = FALSE))
+      self$feature_id <- as.character(unlist(self$metadata$feature_keys, use.names = FALSE))
       self$formula <- .dea_formula(self$metadata)
       self$contrast_definitions <- stats::setNames(
         as.character(self$metadata$contrasts$contrast),
@@ -98,7 +98,7 @@ DEAResultReader <- R6::R6Class(
       annotation <- as.data.frame(row_data[["annotation"]])
       self$annotation <- tibble::as_tibble(annotation)
       self$samples <- tibble::as_tibble(as.data.frame(SummarizedExperiment::colData(self$se)))
-      feature_ids <- tibble::as_tibble(annotation[self$subject_id], rownames = ".feature")
+      feature_ids <- tibble::as_tibble(annotation[self$feature_id], rownames = ".feature")
 
       lfq <- function(assay_name, response, config, prefix) {
         .se_report_lfqdata_from_assay(self$se, feature_ids, assay_name, response, config, prefix)
@@ -114,18 +114,19 @@ DEAResultReader <- R6::R6Class(
         self$lfq_imputed <- lfq("imputedData", "transformedIntensity", self$metadata$analysis_configuration, "imputed_")
       }
       if (!is.null(row_data[["imputation"]])) {
-        self$imputation <- .se_report_feature_rows(row_data[["imputation"]], self$subject_id)
+        self$imputation <- .se_report_feature_rows(row_data[["imputation"]], self$feature_id)
       }
 
       self$contrast_config <- prolfqua::list_to_contrast_configuration(self$metadata$contrast_configuration %||% list())
-      self$contrast_config$subject_id <- self$subject_id
-      self$contrast_table <- .se_report_contrast_table(row_data, self$contrast_config)
+      self$contrast_config$feature_id <- self$feature_id
+      contrast_table <- .se_report_contrast_table(row_data, self$contrast_config)
+      self$contrast_table <- .rename_pre_1_11_columns(contrast_table, self$contrast_config)
       if (
         self$has_roles(self$contrast_config$contrast_col, self$contrast_config$effect_col, self$contrast_config$fdr_col)
       ) {
         self$contrasts <- prolfqua::contrasts_table(
           self$contrast_table,
-          subject_id = self$subject_id,
+          feature_id = self$feature_id,
           model_name = self$metadata$default_model %||% "SummarizedExperiment"
         )
         self$contrasts$config <- self$contrast_config
@@ -158,7 +159,7 @@ DEAResultReader <- R6::R6Class(
     #' when the artifact holds no usable contrast results.
     #' @param fc_threshold fold-change threshold
     #' @param fdr_threshold false discovery rate threshold
-    get_Plotter = function(fc_threshold = 1, fdr_threshold = 0.1) {
+    get_plotter = function(fc_threshold = 1, fdr_threshold = 0.1) {
       if (is.null(self$contrasts)) {
         return(NULL)
       }
@@ -188,15 +189,15 @@ DEAResultReader <- R6::R6Class(
       }
       prolfqua::ContrastsPlotter$new(
         self$contrast_table,
-        subject_id = self$subject_id,
-        fcthresh = fc_threshold,
+        feature_id = self$feature_id,
+        fc_threshold = fc_threshold,
         volcano = volcano,
         histogram = histogram,
         score = score,
-        modelName = cfg$model_name_col,
-        diff = cfg$effect_col,
+        color = cfg$model_name_col,
+        estimate = cfg$effect_col,
         contrast = cfg$contrast_col,
-        avg.abundance = cfg$avg_abundance_col
+        avg_abundance = cfg$avg_abundance_col
       )
     }
   )
@@ -266,7 +267,7 @@ DEAResultReader <- R6::R6Class(
 .se_report_contrast_table <- function(row_data, contrast_config) {
   contrast_names <- grep("^constrast_", colnames(row_data), value = TRUE)
   res <- lapply(contrast_names, function(name) {
-    df <- .se_report_feature_rows(row_data[[name]], contrast_config$subject_id)
+    df <- .se_report_feature_rows(row_data[[name]], contrast_config$feature_id)
     # Rows that predate estimate_type are observed estimates.
     defaults <- stats::setNames(
       list(sub("^constrast_", "", name), "SummarizedExperiment", "observed"),
@@ -278,6 +279,23 @@ DEAResultReader <- R6::R6Class(
     dplyr::filter(df, !is.na(.data[[contrast_config$contrast_col]]))
   })
   if (length(res) == 0) tibble::tibble() else dplyr::bind_rows(res)
+}
+
+# Artifacts written with prolfqua before 1.11.0 name these contrast columns differently.
+.pre_1_11_columns <- c(diff = "estimate", modelName = "model_name", avgAbd = "avg_abundance")
+
+# Renames the pre-1.11.0 contrast columns of `table` and the configuration roles pointing at them, so
+# old and new artifacts read with the same column names.
+.rename_pre_1_11_columns <- function(table, contrast_config) {
+  old <- intersect(names(.pre_1_11_columns), colnames(table))
+  table <- dplyr::rename(table, dplyr::all_of(stats::setNames(old, .pre_1_11_columns[old])))
+  for (role in c("effect_col", "model_name_col", "avg_abundance_col")) {
+    old <- contrast_config[[role]]
+    if (old %in% names(.pre_1_11_columns)) {
+      contrast_config[[role]] <- .pre_1_11_columns[[old]]
+    }
+  }
+  table
 }
 
 # rowData frames are padded to the feature axis: a feature without a result

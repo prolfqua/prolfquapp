@@ -12,20 +12,17 @@
 #'
 example_deanalyse <- function(Nprot = 100) {
   pep <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = Nprot)
+  # raw intensities, as quantification software reports them (the simulator returns log2 values)
+  pep$data$abundance <- 2^pep$data$abundance
+  pep$config$is_response_transformed <- FALSE
   pep <- prolfqua::LFQData$new(pep$data, pep$config)
 
   pA <- data.frame(protein_Id = unique(pep$data_long()$protein_Id))
   pA$description <- paste0(pA$protein_Id, "_description")
+  children <- pep$get_summariser()$summarize_hierarchy()
   pA <- dplyr::left_join(
     pA,
-    prolfqua::nr_children_experiment(
-      pep$data_long(),
-      response = pep$response(),
-      hierarchy_keys_depth = pep$hierarchy_keys()[1],
-      file_name = pep$file_name(),
-      nr_children_col = pep$nr_children_col(),
-      name_nr_child = "nrPeptides"
-    ),
+    dplyr::select(children, "protein_Id", nrPeptides = "nr_child_exp"),
     by = "protein_Id"
   )
   pA <- ProteinAnnotation$new(pep, row_annot = pA, description = "description")

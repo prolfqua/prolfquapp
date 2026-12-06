@@ -148,7 +148,7 @@ The iBAQ signal per protein is calculated by summing the `Precursor.Quantity` va
 ```{r}
 #| label: fig-hierarchy-counts-sample
 #| fig-cap: "Number of proteins quantified per sample."
-srs <- lfqdataProt$get_Summariser()
+srs <- lfqdataProt$get_summariser()
 srs$plot_hierarchy_counts_sample()
 ```
 

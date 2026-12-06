@@ -87,17 +87,17 @@ ProteinDataPrep <- R6::R6Class(
       }
 
       if (agg_method == "topN") {
-        self$aggregator <- lfqdata_peptide$get_Aggregator("topN")
+        self$aggregator <- lfqdata_peptide$get_aggregator("topN")
         self$aggregator$aggregate()
         self$lfq_data <- self$aggregator$lfq_agg
       } else if (agg_method == "rlm" || agg_method == "medpolish") {
         transformed_peptide <- prolfqua::transform_response(lfqdata_peptide, log)
-        self$aggregator <- transformed_peptide$get_Aggregator(agg_method)
+        self$aggregator <- transformed_peptide$get_aggregator(agg_method)
         self$aggregator$aggregate()
 
         self$lfq_data <- prolfqua::transform_response(self$aggregator$lfq_agg, exp, transformed = FALSE)
       } else if (agg_method == "limpa") {
-        self$aggregator <- lfqdata_peptide$get_Aggregator("limpa", prefix = "protein")
+        self$aggregator <- lfqdata_peptide$get_aggregator("limpa", prefix = "protein")
         self$lfq_data <- self$aggregator$aggregate()
       } else {
         logger::log_warn("no such aggregator {agg_method}.")

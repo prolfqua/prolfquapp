@@ -78,7 +78,7 @@ preprocess_DIANN_anndata <- function(
 #'
 #'   # Round-trip back to LFQData
 #'   back <- LFQData_from_anndata(adata2)
-#'   back$lfqdata$hierarchy_counts()
+#'   back$lfqdata$get_summariser()$hierarchy_counts()
 #' }
 preprocess_anndata_from_lfq <- function(
   lfqdata,

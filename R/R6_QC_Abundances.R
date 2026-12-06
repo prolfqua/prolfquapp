@@ -115,7 +115,7 @@ QC_generator <- R6::R6Class(
     #' get protein abundance per group
     #' @return protein abundance per group
     get_protein_per_group_abundance = function() {
-      invisible(self$get_prot_IBAQ()$get_Summariser()$percentage_abundance())
+      invisible(self$get_prot_IBAQ()$get_summariser()$percentage_abundance())
     },
     #' @description
     #' get protein abundance per group with row annotation

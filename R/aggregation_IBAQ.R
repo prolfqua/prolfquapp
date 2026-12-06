@@ -27,12 +27,12 @@ aggregate_data <- function(
   }
 
   if (agg_method == "topN") {
-    aggregator <- lfqdata$get_Aggregator("topN", N = N)
+    aggregator <- lfqdata$get_aggregator("topN", N = N)
     aggregator$aggregate()
     lfqdata <- aggregator$lfq_agg
   } else {
     transformed <- prolfqua::transform_response(lfqdata, log)
-    aggregator <- transformed$get_Aggregator(agg_method)
+    aggregator <- transformed$get_aggregator(agg_method)
     aggregator$aggregate()
     lfqdata <- prolfqua::transform_response(aggregator$lfq_agg, exp, transformed = FALSE)
   }

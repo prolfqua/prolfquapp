@@ -40,6 +40,6 @@ if (requireNamespace("anndataR", quietly = TRUE)) {
 
   # Round-trip back to LFQData
   back <- LFQData_from_anndata(adata2)
-  back$lfqdata$hierarchy_counts()
+  back$lfqdata$get_summariser()$hierarchy_counts()
 }
 }

@@ -1,3 +1,12 @@
+# prolfquapp 2.12.0
+
+- Requires prolfqua >= 1.11.0 and follows its column names: contrast tables, XLSX sheets, the `SummarizedExperiment` and `AnnData.h5ad` artifacts and the DEA report use `estimate`, `model_name` and `avg_abundance` instead of `diff`, `modelName` and `avgAbd`. `DEAResultReader` reads artifacts written before with the new names, so the report and prophosqua read old and new results alike.
+- `DEAResultReader`: the field `subject_id` is `feature_id` and the method `get_Plotter()` is `get_plotter()`, following prolfqua's naming.
+- `volcano_static()` takes the effect from `estimate` by default (was `diff`).
+- The DEA report links its tables to the volcano plots through the crosstalk group `"contrast_plots"`, the new default of prolfqua's plots; with the old group `"BB"` selecting a row no longer highlighted it in the volcano.
+- `ProteinAnnotation` computes the number of children per protein with prolfqua's summariser (`summarize_hierarchy()`), as `nr_children_experiment()` is deprecated; the counts are the same.
+- `example_deanalyse()` and `sim_data_protAnnot()` start from raw intensities, like the output of quantification software: prolfqua's simulator now returns log2 values marked as transformed.
+
 # prolfquapp 2.11.2
 
 - Requires prolfqua >= 1.10.0. `transform_lfqdata()` moved to prolfqua and is no longer exported by prolfquapp; use `prolfqua::transform_lfqdata()`.

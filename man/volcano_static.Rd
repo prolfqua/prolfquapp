@@ -6,7 +6,7 @@
 \usage{
 volcano_static(
   data,
-  effect = "diff",
+  effect = "estimate",
   significance = "FDR",
   contrast = "contrast",
   label = NULL,
@@ -57,8 +57,8 @@ set.seed(1)
 contrasts <- data.frame(
   feature = paste0("P", 1:2000),
   contrast = rep(c("B_vs_A", "C_vs_A"), each = 1000),
-  diff = rnorm(2000, sd = 1.2)
+  estimate = rnorm(2000, sd = 1.2)
 )
-contrasts$FDR <- p.adjust(2 * pnorm(-abs(contrasts$diff), sd = 0.5), "BH")
+contrasts$FDR <- p.adjust(2 * pnorm(-abs(contrasts$estimate), sd = 0.5), "BH")
 volcano_static(contrasts, label = "feature")
 }

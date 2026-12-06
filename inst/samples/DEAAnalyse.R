@@ -35,6 +35,6 @@ deanalyse$build_facade("lm")
 deanalyse$build_facade("limma")
 #'
 # ---- Access facade plotter ----
-cpl <- deanalyse$contrast_results[["lm_impute"]]$get_Plotter()
+cpl <- deanalyse$contrast_results[["lm_impute"]]$get_plotter()
 cpl$volcano()
 #'

@@ -36,12 +36,12 @@ test_that("DEA SummarizedExperiment maps to typed AnnData slots", {
   # A contrast frame carries the feature keys, not the rest of the annotation.
   expect_true(all(c("protein_Id", "site") %in% names(dea)))
   expect_false("SequenceWindow" %in% names(dea))
-  expect_equal(dea$diff, c(1, -1))
+  expect_equal(dea$estimate, c(1, -1))
   expect_equal(adata$uns$prolfquapp$artifact_type, "dea_results")
   expect_equal(adata$uns$prolfquapp$schema_version, "2.1.0")
   expect_equal(adata$uns$prolfquapp$source_software, "DIANN")
   expect_s3_class(adata$varm[["constrast_A%2FB"]], "data.frame")
-  expect_equal(dea$modelName, c("lm", "lm"))
+  expect_equal(dea$model_name, c("lm", "lm"))
   expect_no_error(prolfquapp::validate_prolfquapp_anndata(adata))
   expect_error(
     prolfquapp::LFQData_from_anndata(adata),
@@ -161,7 +161,7 @@ test_that("DEAResultReader reads a written h5ad file", {
   from_h5ad <- prolfquapp::DEAResultReader$new(path)
   from_se <- prolfquapp::DEAResultReader$new(se)
 
-  expect_equal(from_h5ad$subject_id, from_se$subject_id)
+  expect_equal(from_h5ad$feature_id, from_se$feature_id)
   expect_equal(
     from_h5ad$contrast_config$effect_col,
     from_se$contrast_config$effect_col
@@ -276,7 +276,7 @@ test_that("DEAResultReader keys every table by the artifact's feature keys", {
     prolfquapp::DEAResultReader$new(se),
     prolfquapp::DEAResultReader$new(h5ad)
   )) {
-    expect_equal(reader$subject_id, c("protein_Id", "site"))
+    expect_equal(reader$feature_id, c("protein_Id", "site"))
     for (lfq in list(reader$lfq_raw, reader$lfq_transformed, reader$lfq_imputed)) {
       expect_equal(lfq$hierarchy_keys(), c("protein_Id", "site"))
       expect_setequal(lfq$data_long()$site, c("S10", "S20"))
@@ -284,7 +284,7 @@ test_that("DEAResultReader keys every table by the artifact's feature keys", {
     abundances <- dplyr::inner_join(
       reader$contrast_table,
       reader$lfq_transformed$data_long(),
-      by = reader$subject_id,
+      by = reader$feature_id,
       relationship = "many-to-many"
     )
     expect_equal(nrow(abundances), nrow(reader$contrast_table) * ncol(se))
@@ -356,7 +356,7 @@ test_that("DEAResultReader plotter draws the FDR and p-value histograms", {
   dea <- prolfquapp::example_deanalyse(Nprot = 12)
   reporter <- prolfquapp::DEAReportGenerator$new(dea, dea$prolfq_app_config)
   reader <- prolfquapp::DEAResultReader$new(reporter$make_SummarizedExperiment())
-  histograms <- reader$get_Plotter()$histogram()
+  histograms <- reader$get_plotter()$histogram()
   expect_true(reader$contrast_config$fdr_col %in% names(histograms))
   fdr_plot <- histograms[[reader$contrast_config$fdr_col]]
   expect_equal(fdr_plot$layers[[1]]$stat_params$breaks, seq(0, 1, by = 0.05))
@@ -378,4 +378,28 @@ test_that("missing assay values read back from h5ad as NA, not NaN", {
     expect_false(any(is.nan(values)))
     expect_identical(is.na(values), is.na(SummarizedExperiment::assay(se, assay_name)))
   }
+})
+
+test_that("DEAResultReader reads artifacts written before prolfqua 1.11.0 with the new column names", {
+  se <- make_dea_summarized_experiment()
+  meta <- S4Vectors::metadata(se)
+  cfg <- meta$contrast_configuration
+  meta$contrast_configuration <- c(
+    list(subject_id = cfg$feature_id, model_name_col = "modelName", effect_col = "diff", avg_abundance_col = "avgAbd"),
+    cfg[c("contrast_col", "score_col", "pvalue_col", "fdr_col")]
+  )
+  S4Vectors::metadata(se) <- meta
+  for (name in c("constrast_A/B", "constrast_A%2FB")) {
+    frame <- as.data.frame(SummarizedExperiment::rowData(se)[[name]])
+    names(frame)[match(c("model_name", "estimate"), names(frame))] <- c("modelName", "diff")
+    SummarizedExperiment::rowData(se)[[name]] <- frame
+  }
+  old <- DEAResultReader$new(se)
+  new <- DEAResultReader$new(make_dea_summarized_experiment())
+  expect_equal(old$contrast_table, new$contrast_table)
+  expect_equal(old$contrast_config$effect_col, "estimate")
+  expect_equal(old$contrast_config$model_name_col, "model_name")
+  expect_equal(old$contrast_config$avg_abundance_col, "avg_abundance")
+  expect_equal(old$feature_id, c("protein_Id", "site"))
+  expect_s3_class(old$get_plotter(), "ContrastsPlotter")
 })

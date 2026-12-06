@@ -3,7 +3,7 @@ volcano_test_contrasts <- function() {
     feature = paste0("P", 1:8),
     gene = c("A", "A", "B", "C", "D", "E", "F", "G"),
     contrast = rep(c("B_vs_A", "C_vs_A"), each = 4),
-    diff = c(3, 2.5, -2, 0.1, 2, -3, 0.2, NA),
+    estimate = c(3, 2.5, -2, 0.1, 2, -3, 0.2, NA),
     FDR = c(0.001, 0.01, 0.02, 0.9, 0, 0.03, 0.5, 0.01)
   )
 }

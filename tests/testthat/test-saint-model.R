@@ -43,7 +43,7 @@ test_that("run_dea supports the prolfquasaint-backed saint model", {
   ))
   expect_setequal(
     intersect(
-      c("FDR", "statistic", "diff", "contrast"),
+      c("FDR", "statistic", "estimate", "contrast"),
       colnames(result$deanalyse$annotated_contrasts)
     ),
     character()
@@ -95,7 +95,7 @@ test_that("SAINT report writer adds SAINT sheets and enrichment inputs", {
     c("Bait", "BFDR", "SaintScore", "log2_EFCs")
   )
   expect_setequal(
-    intersect(c("contrast", "FDR", "statistic", "diff"), colnames(diff_exp)),
+    intersect(c("contrast", "FDR", "statistic", "estimate"), colnames(diff_exp)),
     character()
   )
   expect_setequal(

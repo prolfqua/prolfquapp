@@ -1,10 +1,10 @@
 # Enrichment rows carrying `id_column` (joined from the row annotation when the
 # backend does not provide it), without rows lacking an id.
-.map_enrichment_ids <- function(data, row_annot, subject_id, id_column) {
+.map_enrichment_ids <- function(data, row_annot, feature_id, id_column) {
   if (!id_column %in% colnames(data)) {
     # A peptide-level DEA keys its results by protein and peptide, its row
     # annotation by protein only: join on the keys the annotation carries.
-    by <- intersect(subject_id, colnames(row_annot))
+    by <- intersect(feature_id, colnames(row_annot))
     id_map <- dplyr::distinct(dplyr::select(row_annot, dplyr::all_of(c(by, id_column))))
     data <- dplyr::left_join(data, id_map, by = by, multiple = "all")
   }
@@ -90,7 +90,7 @@ DEAReportGenerator <- R6::R6Class(
       resultList <- list(
         annotation = dplyr::inner_join(
           rd$factors(),
-          rd$get_Summariser()$hierarchy_counts_sample(),
+          rd$get_summariser()$hierarchy_counts_sample(),
           by = rd$sample_name(),
           multiple = "all"
         ),
@@ -107,10 +107,10 @@ DEAReportGenerator <- R6::R6Class(
       # Backend-specific extras (e.g. SAINT input tables); empty for LM-style backends.
       resultList <- c(resultList, contr_obj$extra_artifacts())
 
-      st <- tr$get_Stats()
+      st <- tr$get_stats()
       resultList$stats_normalized <- st$stats()
       resultList$stats_normalized_wide <- st$stats_wide()
-      st <- rd$get_Stats()
+      st <- rd$get_stats()
       resultList$stats_raw <- st$stats()
       resultList$stats_raw_wide <- st$stats_wide()
       resultList
@@ -130,7 +130,7 @@ DEAReportGenerator <- R6::R6Class(
       row_annot <- dea$rowAnnot$row_annot
       contrast_obj <- dea$contrast_results[[dea$default_model]]
       cfg <- contrast_obj$get_config()
-      subject_id <- if (length(cfg$subject_id) > 0) cfg$subject_id else contrast_obj$subject_id
+      feature_id <- if (length(cfg$feature_id) > 0) cfg$feature_id else contrast_obj$feature_id
       # Directional backends (SAINT) write only the "up" ORA list and bait-named files.
       saint <- isTRUE(cfg$significance_directional)
       dir.create(outpath, showWarnings = FALSE, recursive = TRUE)
@@ -141,7 +141,7 @@ DEAReportGenerator <- R6::R6Class(
         write.table(row_annot[[id_column]], file = ff, col.names = FALSE, row.names = FALSE, quote = FALSE)
         ora <- function(up) {
           res <- contrast_obj$get_ora(up = up, FDR_threshold = dea$FDR_threshold, diff_threshold = dea$diff_threshold)
-          res <- .map_enrichment_ids(res, row_annot, subject_id, id_column)
+          res <- .map_enrichment_ids(res, row_annot, feature_id, id_column)
           if (!saint) {
             res$contrast <- paste0(res$contrast, if (up) "_up" else "_down")
           }
@@ -160,7 +160,7 @@ DEAReportGenerator <- R6::R6Class(
         gsea <- .map_enrichment_ids(
           contrast_obj$get_rank(score = .gsea_rank_column(cfg)),
           row_annot,
-          subject_id,
+          feature_id,
           id_column
         )
         gsea <- dplyr::arrange(gsea, .data$score) |>
@@ -199,7 +199,7 @@ DEAReportGenerator <- R6::R6Class(
       if (length(bb$factor_keys()) > 1 && all(grsizes == 1)) {
         prolfquapp::writeLinesPaired(bb, self$resultdir)
       } else {
-        bb$get_Plotter()$write_boxplots(self$resultdir)
+        bb$get_plotter()$write_boxplots(self$resultdir)
       }
     },
 
@@ -212,7 +212,7 @@ DEAReportGenerator <- R6::R6Class(
     #' @description
     #' Get per-protein boxplots for significant proteins
     get_protein_boxplots = function() {
-      self$filter_data()$get_Plotter()$boxplots()
+      self$filter_data()$get_plotter()$boxplots()
     },
 
     #' @description

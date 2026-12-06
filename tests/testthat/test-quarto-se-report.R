@@ -83,12 +83,12 @@ test_that("DEAResultReader reconstructs LFQData objects from SummarizedExperimen
   expect_gt(nrow(report$lfq_transformed$data_long()), 0)
   expect_gt(nrow(report$lfq_raw$data_wide(as.matrix = TRUE)$data), 0)
   expect_gt(nrow(report$lfq_transformed$data_wide(as.matrix = TRUE)$data), 0)
-  expect_s3_class(report$lfq_raw$get_Plotter(), "LFQDataPlotter")
-  expect_s3_class(report$lfq_raw$get_Summariser(), "LFQDataSummariser")
-  expect_s3_class(report$lfq_transformed$get_Stats(), "LFQDataStats")
+  expect_s3_class(report$lfq_raw$get_plotter(), "LFQDataPlotter")
+  expect_s3_class(report$lfq_raw$get_summariser(), "LFQDataSummariser")
+  expect_s3_class(report$lfq_transformed$get_stats(), "LFQDataStats")
   expect_contains(colnames(report$contrast_table), "protein_Id")
   expect_contains(colnames(report$contrast_table), "contrast")
-  child_counts <- report$lfq_raw$get_Summariser()$hierarchy_counts_sample(
+  child_counts <- report$lfq_raw$get_summariser()$hierarchy_counts_sample(
     value = "long",
     nr_children = 2
   )
@@ -98,9 +98,9 @@ test_that("DEAResultReader reconstructs LFQData objects from SummarizedExperimen
   # knowing which modelling backend ran.
   expect_s3_class(report$contrast_config, "ContrastConfiguration")
   expect_true(report$contrast_config$has_pvalue())
-  expect_equal(report$subject_id, "protein_Id")
+  expect_equal(report$feature_id, "protein_Id")
   expect_s3_class(report$contrasts, "ContrastsTable")
-  expect_s3_class(report$get_Plotter(), "ContrastsPlotter")
+  expect_s3_class(report$get_plotter(), "ContrastsPlotter")
   significant <- report$significant(FDR_threshold = 0.25, diff_threshold = 0.5)
   expect_contains(colnames(significant), colnames(report$contrast_table))
   expect_lte(nrow(significant), nrow(report$contrast_table))
@@ -137,9 +137,9 @@ test_that("DEAResultReader drops padded empty contrast rows", {
   SummarizedExperiment::rowData(se)[["constrast_A"]] <- data.frame(
     protein_Id = c("P1", "P2", NA_character_),
     contrast = c("A", "A", NA_character_),
-    diff = c(1, -1, NA_real_),
+    estimate = c(1, -1, NA_real_),
     FDR = c(0.01, 0.2, NA_real_),
-    modelName = c("TableTest", "TableTest", NA_character_)
+    model_name = c("TableTest", "TableTest", NA_character_)
   )
 
   report <- prolfquapp::DEAResultReader$new(se)
@@ -174,7 +174,7 @@ test_that("DEAResultReader resolves SAINT column roles", {
       default_model = "saint",
       contrast_configuration = prolfqua::r6_extract_values(
         prolfqua::ContrastConfiguration$new(
-          subject_id = "protein_Id",
+          feature_id = "protein_Id",
           contrast_col = "Bait",
           effect_col = "log2_EFCs",
           score_col = "SaintScore",
@@ -193,7 +193,7 @@ test_that("DEAResultReader resolves SAINT column roles", {
   )
   SummarizedExperiment::rowData(se)[["constrast_PPE4"]] <- data.frame(
     protein_Id = c("P1", "P2", "P3"),
-    modelName = c("ContrastSaint", NA_character_, "ContrastSaint"),
+    model_name = c("ContrastSaint", NA_character_, "ContrastSaint"),
     Bait = c("PPE4", NA_character_, "PPE4"),
     log2_EFCs = c(1, NA_real_, -1),
     SaintScore = c(0.9, NA_real_, 0.2),
@@ -212,7 +212,7 @@ test_that("DEAResultReader resolves SAINT column roles", {
   # even though its BFDR passes.
   significant <- report$significant(FDR_threshold = 0.05, diff_threshold = 0.5)
   expect_equal(significant$protein_Id, "P1")
-  plotter <- report$get_Plotter()
+  plotter <- report$get_plotter()
   expect_s3_class(plotter, "ContrastsPlotter")
   # The volcano panel is keyed by the backend's FDR column, so the report must
   # look it up through the configuration and not under the literal name "FDR".

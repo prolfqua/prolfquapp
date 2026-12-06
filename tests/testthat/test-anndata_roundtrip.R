@@ -46,8 +46,8 @@ test_that("round-trip peptide-level (depth=2) preserves data", {
   )
 
   # Hierarchy counts match
-  orig_counts <- lfqdata$hierarchy_counts()
-  back_counts <- back$lfqdata$hierarchy_counts()
+  orig_counts <- lfqdata$get_summariser()$hierarchy_counts()
+  back_counts <- back$lfqdata$get_summariser()$hierarchy_counts()
   expect_equal(nrow(orig_counts), nrow(back_counts))
 
   # Intensity values match (round-trip fidelity)
@@ -87,8 +87,8 @@ test_that("round-trip protein-level (depth=1) preserves data", {
 
   back <- prolfquapp::LFQData_from_anndata(adata)
 
-  orig_counts <- lfqdata$hierarchy_counts()
-  back_counts <- back$lfqdata$hierarchy_counts()
+  orig_counts <- lfqdata$get_summariser()$hierarchy_counts()
+  back_counts <- back$lfqdata$get_summariser()$hierarchy_counts()
   expect_equal(nrow(orig_counts), nrow(back_counts))
 
   # Intensity values match (round-trip fidelity)

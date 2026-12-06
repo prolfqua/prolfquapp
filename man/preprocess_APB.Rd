@@ -54,6 +54,6 @@ x <- get_APB_files("data_dir/")
 annotation <- readr::read_csv("data_dir/dataset.csv") |>
   prolfquapp::read_annotation(QC = TRUE)
 xd <- preprocess_APB(x$data, x$fasta, annotation)
-xd$lfqdata$hierarchy_counts()
+xd$lfqdata$get_summariser()$hierarchy_counts()
 }
 }

@@ -3,7 +3,7 @@ library(tidyverse)
 pep <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 5, with_missing = TRUE, weight_missing = 0.4)
 dd <- LFQData$new(pep$data, pep$config)
 dd$complete_cases()
-dd$hierarchy_counts()
+dd$get_summariser()$hierarchy_counts()
 
 xd <- dd$data
 xd

@@ -159,7 +159,7 @@ knitr::kable(tab)
 #| eval: true
 ld <- dea$lfq_data_raw
 fx <- ld$factors()
-sr <- ld$get_Summariser()
+sr <- ld$get_summariser()
 xx <- sr$hierarchy_counts_sample(nr_children = 1)
 xx <- xx |> dplyr::rename(nr_quantified = ld$hierarchy_keys())
 
@@ -209,7 +209,7 @@ allNas <- nrow(res)
 
 
 ```{r prepHeatmap}
-pl <- dea$lfq_data_raw$get_Plotter()
+pl <- dea$lfq_data_raw$get_plotter()
 nah <- tryCatch(
   pl$na_heatmap(),
   error = function(e) NULL
@@ -285,11 +285,11 @@ if (cfg$processing_options$transform == "robscale") {
 #| fig-alt: ""
 #| eval: true
 
-pl <- dea$lfq_data_raw$get_Plotter()
+pl <- dea$lfq_data_raw$get_plotter()
 showlegend <- nrow(dea$lfq_data_raw$factors()) <= 12
 p1 <- pl$intensity_distribution_density(legend = showlegend)
 
-plTransformed <- dea$lfq_data$get_Plotter()
+plTransformed <- dea$lfq_data$get_plotter()
 p2 <- plTransformed$intensity_distribution_density(legend = showlegend)
 
 sized_widget(
@@ -331,7 +331,7 @@ The median coefficient of variation (CV) of a group of samples or all samples in
 #| fig-width: 7
 #| fig-alt: ""
 #| eval: true
-stR <- dea$lfq_data_raw$get_Stats()
+stR <- dea$lfq_data_raw$get_stats()
 pA <- stR$violin() + ggplot2::labs(tag = "A")
 pA
 
@@ -355,7 +355,7 @@ knitr::kable(C)
 
 ```{r generateHeatmaps}
 #| include: false
-pl <- dea$lfq_data$get_Plotter()
+pl <- dea$lfq_data$get_plotter()
 ph <- pl$heatmap()
 
 ```
@@ -383,7 +383,7 @@ We use principal component analysis (PCA) to transform the high-dimensional spac
 #| fig-alt: ""
 #| fig-width: 7
 #| fig-height: 7
-pca_widget <- dea$lfq_data$get_Plotter()$pca_plotly()
+pca_widget <- dea$lfq_data$get_plotter()$pca_plotly()
 pca_widget$width <- 600
 pca_widget$height <- 500
 sized_widget(pca_widget)
@@ -391,7 +391,7 @@ sized_widget(pca_widget)
 
 # Differential Expression Analysis
 
-The method used to test for differential expression consists of several steps: First a model that explains the observed protein abundances using the grouping of the samples is fitted to each protein with the selected backend (the `modelName`/facade key; by default a linear model fitted with the R function _lm_):
+The method used to test for differential expression consists of several steps: First a model that explains the observed protein abundances using the grouping of the samples is fitted to each protein with the selected backend (the `model_name`/facade key; by default a linear model fitted with the R function _lm_):
 
 `r dea$formula`.
 
@@ -410,7 +410,7 @@ knitr::kable(df)
 and a null hypothesis significance test (NHST) is conducted, where the null hypothesis is that the protein is not differentially expressed [@faraway2004linear].
 
 If there are no abundances measured in one of the groups for some proteins, we assume the observations are missing because the protein abundance is below the detection limit. Therefore, we estimate the detection limit using the mean of the $1\%$ smallest group averages.
-Furthermore, to make it explicit how each estimate was produced, the `estimate_type` column (see table in @fig-table-all) records whether a row was fit from `observed` data or rescued via LOD imputation (`lod_imputed`). The `modelName` column records the selected analysis method (the facade key, e.g. `lm`, `rfit`, `limma`).
+Furthermore, to make it explicit how each estimate was produced, the `estimate_type` column (see table in @fig-table-all) records whether a row was fit from `observed` data or rescued via LOD imputation (`lod_imputed`). The `model_name` column records the selected analysis method (the facade key, e.g. `lm`, `rfit`, `limma`).
 
 Next, to increase the power of the analysis variance shrinkage is performed [@Smyth2004]. Finally, the false discovery rate (FDR) using the Benjamini-Hochberg procedure is computed [@benjamini1995controlling].
 The FDR is the expected proportion of false discoveries in a list of proteins, and can be used to select candidates for follow up experiments. FDR thresholds commonly used are 5, 10 or 25%. By filtering the proteins using an FDR threshold of `r cfg$processing_options$FDR_threshold*100` % we can expect this proportion of false positives in the list and `r (1 - cfg$processing_options$FDR_threshold) * 100` % truly differentially expressed proteins. Because we do not know which of them are true positives follow up experiments are necessary.
@@ -424,10 +424,10 @@ hkey <- dea$lfq_data$hierarchy_keys()
 - `r if(hkey[1] == "protein_Id"){ paste0(hkey[1], " - unique protein identifier")} else {hkey[1]}`
 - description - information about the protein provided in the FASTA database
 - contrast - name of the comparison
-- modelName - selected analysis method (facade key, e.g. `lm`, `rfit`, `limma`)
+- model_name - selected analysis method (facade key, e.g. `lm`, `rfit`, `limma`)
 - estimate_type - how the estimate was produced: `observed` or `lod_imputed`
 - FDR - false discovery rate
-- diff - difference between groups.
+- estimate - difference between groups.
 
 The volcano plot @fig-volcano helps to identify proteins with large differences among groups and a low FDR. The significance dimension is a $-\log_{10}$ transformed FDR, i.e., small values of FDR become large after transformation. Promising candidate proteins are found in the upper right and left sector of the plot.
 
@@ -436,12 +436,12 @@ The volcano plot @fig-volcano helps to identify proteins with large differences 
 datax <- as.data.frame(dea$annotated_contrasts)
 is_saint <- identical(dea$default_model, "saint")
 contrast_col <- if (is_saint) "Bait" else "contrast"
-effect_col <- if (is_saint) "log2_EFCs" else "diff"
+effect_col <- if (is_saint) "log2_EFCs" else "estimate"
 score_col <- if (is_saint) "BFDR" else "FDR"
 table_cols <- if (is_saint) {
-  c("ID", "description", "Bait", "modelName", "log2_EFCs", "BFDR")
+  c("ID", "description", "Bait", "model_name", "log2_EFCs", "BFDR")
 } else {
-  c("ID", "description", "contrast", "modelName", "estimate_type", "diff", "FDR")
+  c("ID", "description", "contrast", "model_name", "estimate_type", "estimate", "FDR")
 }
 volcano_cap <- paste0(
   "Volcano plot showing $-\\log_{10}$ transformed ", score_col, " as function of the difference ",
@@ -469,7 +469,7 @@ bb <- dea$annotated_contrasts_signif |>
   tidyr::unite("ID", tidyselect::all_of(hkey), sep = "~") |>
   dplyr::select(tidyselect::all_of(table_cols))
 
-bb <- crosstalk::SharedData$new(bb,  as.formula("~ ID"), group = "BB")
+bb <- crosstalk::SharedData$new(bb,  as.formula("~ ID"), group = "contrast_plots")
 
 DT::datatable(bb, filter = "bottom",
   extensions = "Scroller",
@@ -527,7 +527,7 @@ mx <- datax |>
       log2_EFCs > cfg$processing_options$diff_threshold &
         BFDR < cfg$processing_options$FDR_threshold
     } else {
-      abs(diff) > cfg$processing_options$diff_threshold &
+      abs(estimate) > cfg$processing_options$diff_threshold &
         FDR < cfg$processing_options$FDR_threshold
     })
 x <- mx |>
@@ -569,7 +569,7 @@ ctdata <- ctdata |>
   dplyr::select(tidyselect::all_of(table_cols)) |>
   as.data.frame()
 
-sig <- crosstalk::SharedData$new(ctdata,  as.formula( "~ ID"), group = "BB")
+sig <- crosstalk::SharedData$new(ctdata,  as.formula( "~ ID"), group = "contrast_plots")
 DT::datatable(sig, filter = "bottom",
   extensions = "Scroller",
   style = "auto",
@@ -588,12 +588,12 @@ DT::datatable(sig, filter = "bottom",
 #| eval: !expr get0("showSignificant", ifnotfound = FALSE)
 signif <- dea$lfq_data$get_copy()
 signif <- signif$get_subset(datax_signif)
-if (signif$hierarchy_counts()[1] > 30) {
+if (signif$get_summariser()$hierarchy_counts()[1] > 30) {
   rownames = FALSE
 } else {
   rownames = TRUE
 }
-sigheat <- signif$get_Plotter()$heatmap(rownames = rownames)
+sigheat <- signif$get_plotter()$heatmap(rownames = rownames)
 
 ```
 
@@ -698,7 +698,7 @@ pander::pander(sessionInfo())
 # Glossary
 
 - groups - different treatments, genotypes etc.
-- diff (difference) - it is the difference of the protein abundance estimate of two groups
+- estimate (difference) - it is the difference of the protein abundance estimate of two groups
 - FDR - false discovery rate
 
 

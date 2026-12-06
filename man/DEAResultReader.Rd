@@ -58,7 +58,7 @@ imputation block}
 \code{contrast_table}, or \code{NULL} when the artifact holds no
 usable contrast results}
 
-    \item{\code{subject_id}}{the feature-key columns identifying a contrast subject}
+    \item{\code{feature_id}}{the feature-key columns identifying a contrast feature}
 
     \item{\code{formula}}{the model formula the DEA fitted, one string, or
 \code{NULL} when the artifact records none}
@@ -74,7 +74,7 @@ expressions named by contrast}
     \item \href{#method-DEAResultReader-initialize}{\code{DEAResultReader$new()}}
     \item \href{#method-DEAResultReader-has_roles}{\code{DEAResultReader$has_roles()}}
     \item \href{#method-DEAResultReader-significant}{\code{DEAResultReader$significant()}}
-    \item \href{#method-DEAResultReader-get_Plotter}{\code{DEAResultReader$get_Plotter()}}
+    \item \href{#method-DEAResultReader-get_plotter}{\code{DEAResultReader$get_plotter()}}
     \item \href{#method-DEAResultReader-clone}{\code{DEAResultReader$clone()}}
   }
 }
@@ -140,15 +140,15 @@ for backends whose negative effects are not interpretable (SAINT).
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-DEAResultReader-get_Plotter"></a>}}
-\if{latex}{\out{\hypertarget{method-DEAResultReader-get_Plotter}{}}}
-\subsection{\code{DEAResultReader$get_Plotter()}}{
+\if{html}{\out{<a id="method-DEAResultReader-get_plotter"></a>}}
+\if{latex}{\out{\hypertarget{method-DEAResultReader-get_plotter}{}}}
+\subsection{\code{DEAResultReader$get_plotter()}}{
   \code{prolfqua::ContrastsPlotter} over the contrast table, with every
 score panel resolved through the column roles. Returns \code{NULL}
 when the artifact holds no usable contrast results.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{DEAResultReader$get_Plotter(fc_threshold = 1, fdr_threshold = 0.1)}
+    \preformatted{DEAResultReader$get_plotter(fc_threshold = 1, fdr_threshold = 0.1)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{

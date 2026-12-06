@@ -45,7 +45,7 @@ test_that("APB reader builds protein- and peptide-level LFQData from an apb-expo
   expect_equal(protein$lfqdata$hierarchy_keys(), c("protein_Id", "peptide_Id"))
   expect_equal(protein$lfqdata$get_config()$hierarchy_depth, 1)
   expect_equal(peptide$lfqdata$get_config()$hierarchy_depth, 2)
-  expect_equal(protein$lfqdata$hierarchy_counts()$protein_Id, 6)
+  expect_equal(protein$lfqdata$get_summariser()$hierarchy_counts()$protein_Id, 6)
   expect_equal(protein$lfqdata$response(), "intensity")
   annot <- protein$protein_annotation$row_annot
   expect_equal(nrow(annot), 6)
@@ -68,7 +68,7 @@ test_that("APB reader drops observations above the threshold of each q-value lay
   absent <- suppressWarnings(
     prolfquapp::preprocess_APB(apb_fixture(), character(), apb_annotation(), q_values = list(no_such_layer = 0))
   )
-  expect_equal(absent$lfqdata$hierarchy_counts()$protein_Id, 6)
+  expect_equal(absent$lfqdata$get_summariser()$hierarchy_counts()$protein_Id, 6)
 
   expect_error(
     prolfquapp::preprocess_APB(apb_fixture(), character(), apb_annotation(), q_values = list(pg_qValue = 0)),

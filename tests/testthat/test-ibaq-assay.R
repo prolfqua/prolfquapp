@@ -8,6 +8,8 @@ test_that("the ibaq assay lines up with the features and reaches the AnnData", {
   annotation$row_annot <- annotation$row_annot[-1, ]
   # The same simulated peptides example_deanalyse() starts from.
   pep <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 30)
+  pep$data$abundance <- 2^pep$data$abundance
+  pep$config$is_response_transformed <- FALSE
   ibaq <- compute_IBAQ_values(prolfqua::LFQData$new(pep$data, pep$config), annotation)
 
   se <- DEAReportGenerator$new(dea, dea$prolfq_app_config, name = "")$make_SummarizedExperiment(ibaq = ibaq)

@@ -138,16 +138,16 @@ test_that("run_dea_cd builds a DEAnalyse object from a CD ZIP export", {
 
   datax <- result$deanalyse$annotated_contrasts |>
     tidyr::unite("ID", metabolite_feature_Id, sep = "~")
-  # new schema flows through prolfquapp end to end: modelName is the facade key
+  # new schema flows through prolfquapp end to end: model_name is the facade key
   # (no legacy _moderated / _imputed suffixes), rescue state is in estimate_type
-  expect_true(all(c("modelName", "estimate_type") %in% colnames(datax)))
-  # clean break: the legacy `facade` column is gone; modelName is a single
+  expect_true(all(c("model_name", "estimate_type") %in% colnames(datax)))
+  # clean break: the legacy `facade` column is gone; model_name is a single
   # registered facade key (a regression to inner names like "WaldTest" would
   # fail here because they are not registry keys).
   expect_false("facade" %in% colnames(datax))
-  expect_equal(length(unique(datax$modelName)), 1L)
-  expect_true(unique(datax$modelName) %in% names(prolfqua::FACADE_REGISTRY))
-  expect_false(any(grepl("_moderated|_imputed", datax$modelName)))
+  expect_equal(length(unique(datax$model_name)), 1L)
+  expect_true(unique(datax$model_name) %in% names(prolfqua::FACADE_REGISTRY))
+  expect_false(any(grepl("_moderated|_imputed", datax$model_name)))
   expect_true(all(datax$estimate_type %in% c("observed", "lod_imputed", "missing_fallback")))
 })
 

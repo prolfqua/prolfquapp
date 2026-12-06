@@ -36,6 +36,9 @@ sim_data_protAnnot <- function(Nprot = 100, PROTEIN = FALSE) {
   } else {
     prolfqua::sim_lfq_data(level = "peptide", n_proteins = Nprot)
   }
+  # raw intensities, as quantification software reports them (the simulator returns log2 values)
+  istar$data$abundance <- 2^istar$data$abundance
+  istar$config$is_response_transformed <- FALSE
   lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
   tmp_data <- lfqdata$data_long()
   tmp_data$protein_Id <- add_RevCon(tmp_data$protein_Id)
@@ -122,8 +125,7 @@ sim_data_protAnnot <- function(Nprot = 100, PROTEIN = FALSE) {
 #'
 #' istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 100)
 #' lfq0 <- prolfqua::LFQData$new(istar$data, istar$config)
-#' xd1 <- prolfqua::nr_children_experiment(lfq0$data_long(), lfq0$response(),
-#'   lfq0$relevant_hierarchy_keys(), lfq0$file_name(), lfq0$nr_children_col())
+#' xd1 <- lfq0$get_summariser()$summarize_hierarchy()
 #' xd1$nr_child_exp |> table()
 #'
 #' lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
@@ -217,11 +219,11 @@ ProteinAnnotation <-
           self$pID <- keys[keys %in% colnames(row_annot)]
         }
         self$exp_nr_children <- exp_nr_children
-        self$pattern_contaminants <- if (is.null(pattern_contaminants)) "a^" else pattern_contaminants
-        self$pattern_decoys <- if (is.null(pattern_decoys)) "a^" else pattern_decoys
-        self$full_id <- if (is.null(full_id)) self$pID[[1]] else full_id
-        self$cleaned_ids <- if (is.null(cleaned_ids)) self$pID[[1]] else cleaned_ids
-        self$description <- if (is.null(description)) self$pID[[1]] else description
+        self$pattern_contaminants <- pattern_contaminants %||% "a^"
+        self$pattern_decoys <- pattern_decoys %||% "a^"
+        self$full_id <- full_id %||% self$pID[[1]]
+        self$cleaned_ids <- cleaned_ids %||% self$pID[[1]]
+        self$description <- description %||% self$pID[[1]]
 
         self$row_annot <- dplyr::distinct(dplyr::select(lfqdata$data_long(), dplyr::all_of(self$pID)))
         if (!is.null(row_annot)) {
@@ -230,19 +232,7 @@ ProteinAnnotation <-
         stopifnot(self$cleaned_ids %in% colnames(self$row_annot))
         stopifnot(self$description %in% colnames(self$row_annot))
         if (!self$exp_nr_children %in% colnames(row_annot)) {
-          logger::log_info("no exp_nr_children column specified, computing using nr_children_experiment")
-          self$row_annot <- dplyr::inner_join(
-            self$row_annot,
-            prolfqua::nr_children_experiment(
-              lfqdata$data_long(),
-              response = lfqdata$response(),
-              hierarchy_keys_depth = self$pID,
-              file_name = lfqdata$file_name(),
-              nr_children_col = lfqdata$nr_children_col(),
-              name_nr_child = self$exp_nr_children
-            ),
-            by = self$pID
-          )
+          self$row_annot <- .add_exp_nr_children(self$row_annot, lfqdata, self$pID, self$exp_nr_children)
         }
         # Invariant: one row per protein ID. Resolve duplicates decoy-aware
         # (drop decoys colliding with a forward; sp| tiebreak; else keep-first).
@@ -251,15 +241,7 @@ ProteinAnnotation <-
       #' @description
       #' configured decoy pattern, or NULL when none was set
       get_rev_pattern = function() {
-        if (
-          length(self$pattern_decoys) != 1 ||
-            is.na(self$pattern_decoys) ||
-            !nzchar(self$pattern_decoys) ||
-            identical(self$pattern_decoys, "a^")
-        ) {
-          return(NULL)
-        }
-        self$pattern_decoys
+        if (.is_unset_pattern(self$pattern_decoys)) NULL else self$pattern_decoys
       },
       #' @description
       #' annotate contaminants
@@ -318,6 +300,19 @@ ProteinAnnotation <-
       }
     )
   )
+
+# Adds the column `exp_nr_children`, the largest number of observed children of each protein in any sample.
+.add_exp_nr_children <- function(row_annot, lfqdata, pID, exp_nr_children) {
+  logger::log_info("no exp_nr_children column specified, computing it with the summariser")
+  children <- lfqdata$get_summariser()$summarize_hierarchy()
+  children <- dplyr::select(children, dplyr::all_of(c(pID, stats::setNames("nr_child_exp", exp_nr_children))))
+  dplyr::inner_join(row_annot, children, by = pID)
+}
+
+# A pattern that matches nothing: missing, empty, or the placeholder "a^".
+.is_unset_pattern <- function(pattern) {
+  length(pattern) != 1 || is.na(pattern) || !nzchar(pattern) || identical(pattern, "a^")
+}
 
 #' build Dataset protein annot, defaults are compatible with DIANN
 #'

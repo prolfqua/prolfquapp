@@ -10,8 +10,7 @@ Decorates LFQData with a row annotation and some protein specific functions.
 
 istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 100)
 lfq0 <- prolfqua::LFQData$new(istar$data, istar$config)
-xd1 <- prolfqua::nr_children_experiment(lfq0$data_long(), lfq0$response(),
-  lfq0$relevant_hierarchy_keys(), lfq0$file_name(), lfq0$nr_children_col())
+xd1 <- lfq0$get_summariser()$summarize_hierarchy()
 xd1$nr_child_exp |> table()
 
 lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)

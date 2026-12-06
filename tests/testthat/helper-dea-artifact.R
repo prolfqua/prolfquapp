@@ -51,14 +51,14 @@ make_dea_summarized_experiment <- function() {
         hierarchy = list(protein_Id = "protein", site = "site")
       ),
       contrast_configuration = list(
-        subject_id = c("protein_Id", "site"),
-        model_name_col = "modelName",
+        feature_id = c("protein_Id", "site"),
+        model_name_col = "model_name",
         contrast_col = "contrast",
-        effect_col = "diff",
+        effect_col = "estimate",
         score_col = "statistic",
         pvalue_col = "p.value",
         fdr_col = "FDR",
-        avg_abundance_col = "avgAbd"
+        avg_abundance_col = "avg_abundance"
       )
     )
   )
@@ -68,15 +68,15 @@ make_dea_summarized_experiment <- function() {
     SequenceWindow = c("AAAAASAAAAA", "BBBBBSBBBBB"),
     row.names = feature_names
   )
-  contrast_result <- function(contrast, diff) {
+  contrast_result <- function(contrast, estimate) {
     data.frame(
-      modelName = "lm",
+      model_name = "lm",
       estimate_type = "observed",
       protein_Id = c("P1", "P2"),
       site = c("S10", "S20"),
       contrast = contrast,
-      diff = diff,
-      statistic = diff * 2,
+      estimate = estimate,
+      statistic = estimate * 2,
       p.value = c(0.01, 0.2),
       FDR = c(0.02, 0.2),
       row.names = feature_names

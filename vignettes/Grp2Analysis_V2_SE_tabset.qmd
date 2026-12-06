@@ -198,7 +198,7 @@ significant_sets_by_direction <- function(significant_contrasts, direction = c("
   if (nrow(significant_contrasts) == 0) {
     return(list())
   }
-  feature_cols <- reader$subject_id
+  feature_cols <- reader$feature_id
   contrast_col <- reader$contrast_config$contrast_col
   effect_col <- reader$contrast_config$effect_col
   if (!all(c(contrast_col, effect_col) %in% colnames(significant_contrasts))) {
@@ -231,7 +231,7 @@ draw_upset_or_empty <- function(sets, empty_label) {
   )
 }
 
-contrast_plotter <- reader$get_Plotter(
+contrast_plotter <- reader$get_plotter(
   fc_threshold = params$diff_threshold,
   fdr_threshold = params$fdr_threshold
 )
@@ -324,7 +324,7 @@ dt_table(contrast_definitions, caption = "Contrast definitions", page_length = 1
 #| fig-width: 10
 #| fig-height: 6
 protein_counts <- safe_plot(
-  reader$lfq_raw$get_Summariser()$plot_hierarchy_counts_sample(nr_children = 1),
+  reader$lfq_raw$get_summariser()$plot_hierarchy_counts_sample(nr_children = 1),
   "Could not draw feature counts per sample."
 )
 save_if_ggplot(protein_counts, "protein_counts_per_sample", width = 10, height = 6)
@@ -339,7 +339,7 @@ show_plot(protein_counts)
 #| fig-width: 9
 #| fig-height: 6
 draw_or_empty(
-  reader$lfq_raw$get_Summariser()$upset_interaction_missing_stats(tr = 1),
+  reader$lfq_raw$get_summariser()$upset_interaction_missing_stats(tr = 1),
   "Could not draw feature detection overlap plot."
 )
 ```
@@ -358,7 +358,7 @@ draw_or_empty(
 #| fig-width: 7
 #| fig-height: 6
 show_plot(safe_plot(
-  reader$lfq_raw$get_Plotter()$na_heatmap(),
+  reader$lfq_raw$get_plotter()$na_heatmap(),
   "Could not draw missing value heatmap."
 ))
 ```
@@ -369,15 +369,15 @@ show_plot(safe_plot(
 #| fig-width: 15
 #| fig-height: 4.5
 missing_per_group <- safe_plot(
-  reader$lfq_raw$get_Summariser()$plot_missingness_per_group(),
+  reader$lfq_raw$get_summariser()$plot_missingness_per_group(),
   "Could not draw missingness per group."
 )
 missing_cumsum <- safe_plot(
-  reader$lfq_raw$get_Summariser()$plot_missingness_per_group_cumsum(),
+  reader$lfq_raw$get_summariser()$plot_missingness_per_group_cumsum(),
   "Could not draw cumulative missingness per group."
 )
 missing_hist <- safe_plot(
-  reader$lfq_raw$get_Plotter()$missingness_histogram(),
+  reader$lfq_raw$get_plotter()$missingness_histogram(),
   "Could not draw missingness intensity histogram."
 )
 combined_missing <- gridExtra::arrangeGrob(missing_per_group, missing_cumsum, missing_hist, ncol = 3)
@@ -396,12 +396,12 @@ grid::grid.draw(combined_missing)
 #| fig-height: 5
 #| out-width: "600px"
 raw_density <- safe_plot(
-  reader$lfq_raw$get_Plotter()$intensity_distribution_density(),
+  reader$lfq_raw$get_plotter()$intensity_distribution_density(),
   "Could not draw raw abundance density."
 ) +
   ggplot2::labs(tag = "A")
 trans_density <- safe_plot(
-  reader$lfq_transformed$get_Plotter()$intensity_distribution_density(),
+  reader$lfq_transformed$get_plotter()$intensity_distribution_density(),
   "Could not draw transformed abundance density."
 ) +
   ggplot2::labs(tag = "B")
@@ -425,18 +425,18 @@ sized_widget(
 #| fig-width: 15
 #| fig-height: 5
 raw_violin <- safe_plot(
-  reader$lfq_raw$get_Stats()$violin(),
+  reader$lfq_raw$get_stats()$violin(),
   "Could not draw raw CV violin plot."
 ) +
   ggplot2::labs(y = "CV")
 log2_raw <- prolfqua::transform_lfqdata(reader$lfq_raw, "log2")
 log2_raw_violin <- safe_plot(
-  log2_raw$get_Stats()$violin(),
+  log2_raw$get_stats()$violin(),
   "Could not draw log2 raw SD violin plot."
 ) +
   ggplot2::labs(y = "SD (log2 raw)")
 trans_violin <- safe_plot(
-  reader$lfq_transformed$get_Stats()$violin(),
+  reader$lfq_transformed$get_stats()$violin(),
   "Could not draw transformed SD violin plot."
 ) +
   ggplot2::labs(y = "SD (transformed)")
@@ -449,9 +449,9 @@ gridExtra::grid.arrange(raw_violin, log2_raw_violin, trans_violin, nrow = 1)
 ```{r}
 #| label: tbl-variance-summary
 variance_summary <- dplyr::bind_rows(
-  raw_cv = reader$lfq_raw$get_Stats()$stats_quantiles()$wide,
-  log2_sd = log2_raw$get_Stats()$stats_quantiles()$wide,
-  transformed_sd = reader$lfq_transformed$get_Stats()$stats_quantiles()$wide,
+  raw_cv = reader$lfq_raw$get_stats()$stats_quantiles()$wide,
+  log2_sd = log2_raw$get_stats()$stats_quantiles()$wide,
+  transformed_sd = reader$lfq_transformed$get_stats()$stats_quantiles()$wide,
   .id = "source"
 ) |>
   dplyr::mutate(dplyr::across(where(is.numeric), \(x) round(x, 3)))
@@ -478,7 +478,7 @@ dt_table(
 #| fig-width: 7
 #| fig-height: 6
 pca_plot <- safe_plot(
-  reader$lfq_transformed$get_Plotter()$pca(),
+  reader$lfq_transformed$get_plotter()$pca(),
   "Could not draw PCA."
 )
 save_if_ggplot(pca_plot, "pca", width = 7, height = 6)
@@ -493,7 +493,7 @@ show_plot(pca_plot)
 #| fig-width: 7
 #| fig-height: 6
 show_plot(safe_plot(
-  reader$lfq_transformed$get_Plotter()$heatmap_cor(),
+  reader$lfq_transformed$get_plotter()$heatmap_cor(),
   "Could not draw sample correlation heatmap."
 ))
 ```
@@ -506,7 +506,7 @@ show_plot(safe_plot(
 #| fig-width: 7
 #| fig-height: 6
 show_plot(safe_plot(
-  reader$lfq_transformed$get_Plotter()$heatmap(),
+  reader$lfq_transformed$get_plotter()$heatmap(),
   "Could not draw abundance heatmap."
 ))
 ```
@@ -644,10 +644,10 @@ cat(":::\n\n")
 if (!is.null(contrast_plotter)) {
   cfg <- reader$contrast_config
   volcano_data <- reader$contrast_table
-  volcano_data$label <- do.call(paste, c(volcano_data[reader$subject_id], sep = "~"))
+  volcano_data$label <- do.call(paste, c(volcano_data[reader$feature_id], sep = "~"))
   if ("gene_name" %in% colnames(reader$annotation)) {
-    gene_names <- reader$annotation[c(reader$subject_id, "gene_name")]
-    volcano_data <- dplyr::left_join(volcano_data, gene_names, by = reader$subject_id)
+    gene_names <- reader$annotation[c(reader$feature_id, "gene_name")]
+    volcano_data <- dplyr::left_join(volcano_data, gene_names, by = reader$feature_id)
     volcano_data$label <- dplyr::coalesce(dplyr::na_if(volcano_data$gene_name, ""), volcano_data$label)
   }
   # The backend's own FDR column (`BFDR` for SAINT), never the literal "FDR".
@@ -704,7 +704,7 @@ if (nrow(significant_contrasts) > 0) {
   significant_lfq <- significant_lfq$get_subset(significant_contrasts)
   row_names <- tryCatch(nrow(significant_lfq$hierarchy()) <= 30, error = function(e) FALSE)
   significant_heatmap <- safe_plot(
-    significant_lfq$get_Plotter()$heatmap(rownames = row_names),
+    significant_lfq$get_plotter()$heatmap(rownames = row_names),
     "Could not draw significant feature heatmap."
   )
   show_plot(significant_heatmap)

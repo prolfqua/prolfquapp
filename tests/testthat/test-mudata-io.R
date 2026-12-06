@@ -5,7 +5,7 @@ test_that("MuData preserves overlapping modalities and root metadata", {
     obs = obs,
     var = data.frame(protein_Id = c("p1", "p1"), row.names = c("site1", "site2")),
     varm = list(dea = matrix(c(0.1, 0.2), ncol = 1)),
-    uns = list(columns = "diff")
+    uns = list(columns = "estimate")
   )
   total <- anndataR::AnnData(X = matrix(c(1, 2), ncol = 1), obs = obs, var = data.frame(row.names = "p1"))
   cf <- anndataR::AnnData(X = matrix(c(0, NA), ncol = 1), obs = obs, var = data.frame(row.names = "site1"))
