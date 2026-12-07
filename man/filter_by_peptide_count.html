@@ -920,7 +920,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <code id="data">data</code>
 </td>
 <td>
-long-format quant table (before ‘setup_analysis’)
+long-format quant table (before ‘build_lfqdata’)
 </td>
 </tr>
 <tr>
@@ -948,7 +948,7 @@ minimum number of distinct peptides per protein (&gt;= 1)
 </td>
 </tr>
 </tbody></table></section><section id="details" class="level3"><h3 class="anchored" data-anchor-id="details">Details</h3>
-<p>Filtering the quant/peptide table is sufficient: ‘ProteinAnnotation’ is right-joined onto the ‘LFQData’ protein set (it seeds ‘row_annot’ from the ‘LFQData’ proteins and left-joins annotation onto it), so the annotation, the logged protein summary, and IBAQ all follow the filtered quant automatically – see the "ProteinAnnotation is annotation, not a filter" invariant in ‘AGENTS.md’. Apply this to the long table <em>before</em> ‘setup_analysis()’ / ‘LFQData$new()’.</p>
+<p>Filtering the quant/peptide table is sufficient: ‘ProteinAnnotation’ is right-joined onto the ‘LFQData’ protein set (it seeds ‘row_annot’ from the ‘LFQData’ proteins and left-joins annotation onto it), so the annotation, the logged protein summary, and IBAQ all follow the filtered quant automatically – see the "ProteinAnnotation is annotation, not a filter" invariant in ‘AGENTS.md’. Apply this to the long table <em>before</em> ‘prolfqua::build_lfqdata()’.</p>
 <p>A no-op when ‘nr_peptides &lt;= 1’ (or ‘NULL’), so default runs are unaffected.</p>
 </section><section id="value" class="level3"><h3 class="anchored" data-anchor-id="value">Value</h3>
 <p>‘data’ with the rows of under-supported proteins removed</p>
