@@ -981,10 +981,10 @@ all contrasts stacked into one tibble
 contrast object from <code><a href="https://fgcz.github.io/prolfqua/reference/contrasts_table.html">prolfqua::contrasts_table()</a></code> over <code>contrast_table</code>, or <code>NULL</code> when the artifact holds no usable contrast results
 </dd>
 <dt>
-<code>subject_id</code>
+<code>feature_id</code>
 </dt>
 <dd>
-the feature-key columns identifying a contrast subject
+the feature-key columns identifying a contrast feature
 </dd>
 <dt>
 <code>formula</code>
@@ -1015,7 +1015,7 @@ Public methods
 <p><a href="#method-DEAResultReader-significant"><code>DEAResultReader$significant()</code></a></p>
 </li>
 <li>
-<p><a href="#method-DEAResultReader-get_Plotter"><code>DEAResultReader$get_Plotter()</code></a></p>
+<p><a href="#method-DEAResultReader-get_plotter"><code>DEAResultReader$get_plotter()</code></a></p>
 </li>
 <li>
 <p><a href="#method-DEAResultReader-clone"><code>DEAResultReader$clone()</code></a></p>
@@ -1103,16 +1103,16 @@ effect-size threshold
 </dl>
 </div>
 <hr>
-<p><a id="method-DEAResultReader-get_Plotter"></a></p>
+<p><a id="method-DEAResultReader-get_plotter"></a></p>
 <h4 class="anchored">
-<code>DEAResultReader$get_Plotter()</code>
+<code>DEAResultReader$get_plotter()</code>
 </h4>
 <p><code><a href="https://fgcz.github.io/prolfqua/reference/ContrastsPlotter.html">prolfqua::ContrastsPlotter</a></code> over the contrast table, with every score panel resolved through the column roles. Returns <code>NULL</code> when the artifact holds no usable contrast results.</p>
 <h5 class="anchored">
 Usage
 </h5>
 <div class="r">
-<pre>DEAResultReader\$get_Plotter(fc_threshold = 1, fdr_threshold = 0.1)</pre>
+<pre>DEAResultReader\$get_plotter(fc_threshold = 1, fdr_threshold = 0.1)</pre>
 </div>
 <h5 class="anchored">
 Arguments
@@ -1167,7 +1167,7 @@ Whether to make a deep clone.
 <span><span class="va">reader</span> <span class="op">&lt;-</span> <span class="fu">prolfquapp</span><span class="fu">::</span><span class="va"><a href="https://prolfqua.github.io/prolfquapp/man/DEAResultReader.html">DEAResultReader</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">se</span><span class="op">)</span></span>
 <span><span class="va">reader</span><span class="op">$</span><span class="va">contrast_config</span><span class="op">$</span><span class="va">effect_col</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "diff"</code></pre>
+<pre><code>[1] "estimate"</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">reader</span><span class="op">$</span><span class="va">contrast_table</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1175,7 +1175,7 @@ Whether to make a deep clone.
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">reader</span><span class="op">$</span><span class="fu">significant</span><span class="op">(</span>FDR_threshold <span class="op">=</span> <span class="fl">0.25</span>, diff_threshold <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0</code></pre>
+<pre><code>[1] 18</code></pre>
 </div>
 </div>
 

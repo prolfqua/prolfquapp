@@ -960,7 +960,7 @@ character, name of the source software (e.g.&nbsp;"DIANN")
 <span></span>
 <span>  <span class="co"># Round-trip back to LFQData</span></span>
 <span>  <span class="va">back</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://prolfqua.github.io/prolfquapp/man/LFQData_from_anndata.html">LFQData_from_anndata</a></span><span class="op">(</span><span class="va">adata2</span><span class="op">)</span></span>
-<span>  <span class="va">back</span><span class="op">$</span><span class="va">lfqdata</span><span class="op">$</span><span class="fu">hierarchy_counts</span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="va">back</span><span class="op">$</span><span class="va">lfqdata</span><span class="op">$</span><span class="fu">get_summariser</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">hierarchy_counts</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 2

@@ -931,28 +931,28 @@ number of simulated proteins (default 100)
 <span><span class="va">dea</span><span class="op">$</span><span class="va">contrast_results</span><span class="op">[[</span><span class="va">dea</span><span class="op">$</span><span class="va">default_model</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="fu">get_contrasts</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 20 × 16
-   modelName estimate_type protein_Id  contrast     diff avgAbd
-   &lt;chr&gt;     &lt;chr&gt;         &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;  &lt;dbl&gt;
- 1 lm_impute observed      0EfVhX~0087 AVsC     -0.0601    4.38
- 2 lm_impute observed      7cbcrd~5725 AVsC      0.761     4.61
- 3 lm_impute observed      9VUkAq~4703 AVsC     -0.642     4.51
- 4 lm_impute observed      BEJI92~5282 AVsC      0.213     4.30
- 5 lm_impute observed      CGzoYe~2147 AVsC     -0.293     4.82
- 6 lm_impute observed      DoWup2~5896 AVsC      0.287     4.51
- 7 lm_impute observed      Fl4JiV~8625 AVsC      0.0509    4.39
- 8 lm_impute observed      HvIpHG~9079 AVsC     -0.394     4.45
- 9 lm_impute observed      JcKVfU~9653 AVsC     -0.0212    5.07
-10 lm_impute observed      SGIVBl~5782 AVsC      0.0154    4.77
-11 lm_impute observed      0EfVhX~0087 BVsC      0.278     4.54
-12 lm_impute observed      7cbcrd~5725 BVsC      0.0530    4.26
-13 lm_impute observed      9VUkAq~4703 BVsC     -0.852     4.41
-14 lm_impute observed      BEJI92~5282 BVsC      0.165     4.28
-15 lm_impute observed      CGzoYe~2147 BVsC     -0.157     4.89
-16 lm_impute observed      DoWup2~5896 BVsC     -0.299     4.21
-17 lm_impute observed      Fl4JiV~8625 BVsC      0.0825    4.40
-18 lm_impute observed      HvIpHG~9079 BVsC      0.00208   4.65
-19 lm_impute observed      JcKVfU~9653 BVsC      0.0236    5.09
-20 lm_impute observed      SGIVBl~5782 BVsC     -0.178     4.68
+   model_name estimate_type protein_Id  contrast estimate avg_abundance
+   &lt;chr&gt;      &lt;chr&gt;         &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;         &lt;dbl&gt;
+ 1 lm_impute  observed      0EfVhX~0087 AVsC       -0.714          21.0
+ 2 lm_impute  observed      7cbcrd~5725 AVsC       12.4            25.2
+ 3 lm_impute  observed      9VUkAq~4703 AVsC      -10.4            23.5
+ 4 lm_impute  observed      BEJI92~5282 AVsC        2.93           20.0
+ 5 lm_impute  observed      CGzoYe~2147 AVsC       -6.17           28.5
+ 6 lm_impute  observed      DoWup2~5896 AVsC        4.26           22.9
+ 7 lm_impute  observed      Fl4JiV~8625 AVsC        0.658          20.9
+ 8 lm_impute  observed      HvIpHG~9079 AVsC       -6.03           22.1
+ 9 lm_impute  observed      JcKVfU~9653 AVsC       -1.67           33.2
+10 lm_impute  observed      SGIVBl~5782 AVsC       -0.235          27.4
+11 lm_impute  observed      0EfVhX~0087 BVsC        4.03           23.4
+12 lm_impute  observed      7cbcrd~5725 BVsC        0.484          19.3
+13 lm_impute  observed      9VUkAq~4703 BVsC      -13.2            22.1
+14 lm_impute  observed      BEJI92~5282 BVsC        2.25           19.7
+15 lm_impute  observed      CGzoYe~2147 BVsC       -3.03           30.0
+16 lm_impute  observed      DoWup2~5896 BVsC       -4.34           18.6
+17 lm_impute  observed      Fl4JiV~8625 BVsC        1.14           21.2
+18 lm_impute  observed      HvIpHG~9079 BVsC        0.399          25.3
+19 lm_impute  observed      JcKVfU~9653 BVsC        1.10           34.5
+20 lm_impute  observed      SGIVBl~5782 BVsC       -3.33           25.9
 # ℹ 10 more variables: std.error.unmoderated &lt;dbl&gt;, df.unmoderated &lt;int&gt;,
 #   std.error &lt;dbl&gt;, statistic &lt;dbl&gt;, df &lt;dbl&gt;, p.value &lt;dbl&gt;, conf.low &lt;dbl&gt;,
 #   conf.high &lt;dbl&gt;, sigma &lt;dbl&gt;, FDR &lt;dbl&gt;</code></pre>

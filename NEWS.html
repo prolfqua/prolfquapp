@@ -895,6 +895,17 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<section id="prolfquapp-2.12.0" class="level1">
+<h1>prolfquapp 2.12.0</h1>
+<ul>
+<li>Requires prolfqua &gt;= 1.11.0 and follows its column names: contrast tables, XLSX sheets, the <code>SummarizedExperiment</code> and <code>AnnData.h5ad</code> artifacts and the DEA report use <code>estimate</code>, <code>model_name</code> and <code>avg_abundance</code> instead of <code>diff</code>, <code>modelName</code> and <code>avgAbd</code>. <code>DEAResultReader</code> reads artifacts written before with the new names, so the report and prophosqua read old and new results alike.</li>
+<li><code>DEAResultReader</code>: the field <code>subject_id</code> is <code>feature_id</code> and the method <code>get_Plotter()</code> is <code>get_plotter()</code>, following prolfqua’s naming.</li>
+<li><code>volcano_static()</code> takes the effect from <code>estimate</code> by default (was <code>diff</code>).</li>
+<li>The DEA report links its tables to the volcano plots through the crosstalk group <code>"contrast_plots"</code>, the new default of prolfqua’s plots; with the old group <code>"BB"</code> selecting a row no longer highlighted it in the volcano.</li>
+<li><code>ProteinAnnotation</code> computes the number of children per protein with prolfqua’s summariser (<code>summarize_hierarchy()</code>), as <code>nr_children_experiment()</code> is deprecated; the counts are the same.</li>
+<li><code>example_deanalyse()</code> and <code>sim_data_protAnnot()</code> start from raw intensities, like the output of quantification software: prolfqua’s simulator now returns log2 values marked as transformed.</li>
+</ul>
+</section>
 <section id="prolfquapp-2.11.2" class="level1">
 <h1>prolfquapp 2.11.2</h1>
 <ul>
