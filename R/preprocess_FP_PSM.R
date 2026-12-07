@@ -292,7 +292,7 @@ preprocess_FP_PSM <- function(
   config$hierarchy_depth <- hierarchy_depth
 
   psma <- dplyr::inner_join(annot, psm, multiple = "all", by = stats::setNames("channel", config$file_name))
-  lfqdata <- prolfqua::LFQData$new(prolfqua::setup_analysis(psma, config), config)
+  lfqdata <- prolfqua::build_lfqdata(psma, config)
 
   fasta_annot <- dplyr::left_join(nrPeptides_exp, get_annot_from_fasta(fasta_file), by = c(Protein = "fasta.id")) |>
     dplyr::rename(!!lfqdata$relevant_hierarchy_keys()[1] := "Protein", description = "fasta.header")
@@ -306,7 +306,7 @@ preprocess_FP_PSM <- function(
     pattern_contaminants = pattern_contaminants,
     pattern_decoys = pattern_decoys
   )
-  lfqdata$remove_small_intensities()
+  lfqdata <- lfqdata$remove_small_intensities()
   return(list(lfqdata = lfqdata, protein_annotation = prot_annot))
 }
 

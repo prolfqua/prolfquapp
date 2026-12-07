@@ -103,8 +103,8 @@ preprocess_CD <- function(
   byv <- c(stats::setNames("filename", config$file_name), intersect(colnames(annot), colnames(xdl)))
 
   peptide <- dplyr::inner_join(annot, xdl, by = byv, multiple = "all")
-  lfqdata <- prolfqua::LFQData$new(prolfqua::setup_analysis(peptide, config), config)
-  lfqdata$remove_small_intensities()
+  lfqdata <- prolfqua::build_lfqdata(peptide, config)
+  lfqdata <- lfqdata$remove_small_intensities()
 
   m_annot <- xdl |>
     dplyr::select("metabolite_feature_Id", "description", "Formula", starts_with("Annot_")) |>
@@ -287,8 +287,8 @@ preprocess_CD_export <- function(long_file, sample_file, config, subset_column =
   for (col in setdiff(names(defaults), colnames(feature_data))) {
     feature_data[[col]] <- defaults[[col]]
   }
-  lfqdata <- prolfqua::LFQData$new(prolfqua::setup_analysis(feature_data, analysis_config), analysis_config)
-  lfqdata$remove_small_intensities()
+  lfqdata <- prolfqua::build_lfqdata(feature_data, analysis_config)
+  lfqdata <- lfqdata$remove_small_intensities()
 
   m_annot <- xdl |>
     dplyr::select("metabolite_feature_Id", dplyr::any_of(c("Feature_ID_original", ".cd_duplicate_rank"))) |>

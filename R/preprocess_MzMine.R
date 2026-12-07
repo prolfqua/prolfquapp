@@ -131,8 +131,8 @@ preprocess_mzMine <- function(
   byv <- c(stats::setNames("datafile", config$file_name), intersect(colnames(annot), colnames(xdl)))
 
   feature <- dplyr::inner_join(annot, xdl, by = byv, multiple = "all")
-  lfqdata <- prolfqua::LFQData$new(prolfqua::setup_analysis(feature, config), config)
-  lfqdata$remove_small_intensities()
+  lfqdata <- prolfqua::build_lfqdata(feature, config)
+  lfqdata <- lfqdata$remove_small_intensities()
 
   m_annot <- xdl |>
     dplyr::select("metabolite_feature_Id", "id", "feature_rt", "feature_mz", "feature_charge", "description") |>

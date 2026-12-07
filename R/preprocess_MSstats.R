@@ -107,9 +107,7 @@ dataset_template_MSSTATS <- function(files) {
 
   apeptide <- dplyr::inner_join(annot, peptide, multiple = "all", by = stats::setNames("Run", config$file_name))
   .diagnose_sample_join(annot[[config$file_name]], peptide$Run, apeptide[[config$file_name]], "MSstats")
-
-  adata <- prolfqua::setup_analysis(apeptide, config)
-  lfqdata <- prolfqua::LFQData$new(adata, config)
+  lfqdata <- prolfqua::build_lfqdata(apeptide, config)
   logger::log_info("Start reading fasta: ", fasta_file)
   fasta_annot <- get_annot_from_fasta(fasta_file, pattern_decoys = pattern_decoys)
   logger::log_info("Finished reading fasta: ", fasta_file)
@@ -131,7 +129,7 @@ dataset_template_MSSTATS <- function(files) {
     pattern_contaminants = pattern_contaminants,
     pattern_decoys = pattern_decoys
   )
-  lfqdata$remove_small_intensities()
+  lfqdata <- lfqdata$remove_small_intensities()
   list(lfqdata = lfqdata, protein_annotation = prot_annot)
 }
 

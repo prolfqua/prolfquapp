@@ -9,7 +9,7 @@ make_fixture <- function(Nprot = 40) {
   lfq <- prolfqua::LFQData$new(istar$data, istar$config)
   d <- lfq$data_long()
   d$protein_Id <- prolfquapp::add_RevCon(d$protein_Id) # inject REV_ (~10%) + zz (~5%)
-  lfq$set_data(d)
+  lfq <- lfq$with_data(d)
   ids <- unique(lfq$data_long()$protein_Id)
   addannot <- data.frame(protein_Id = ids, description = paste0(ids, "_desc"))
   pA <- prolfquapp::ProteinAnnotation$new(

@@ -270,9 +270,8 @@ preprocess_DIANN <- function(
   quant_keys <- peptide$raw.file
   peptide <- dplyr::inner_join(annot, peptide, multiple = "all")
   .diagnose_sample_join(annot$raw.file, quant_keys, peptide$raw.file, "DIA-NN")
-  adata <- prolfqua::setup_analysis(peptide, config)
-  lfqdata <- prolfqua::LFQData$new(adata, config)
-  lfqdata$remove_small_intensities()
+  lfqdata <- prolfqua::build_lfqdata(peptide, config)
+  lfqdata <- lfqdata$remove_small_intensities()
 
   protAnnot <- .uniprot_protein_annotation(
     lfqdata,

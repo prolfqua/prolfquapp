@@ -110,7 +110,7 @@ test_that("NA handling: missing values survive round-trip", {
   tmp <- lfqdata$data_long()
   na_idx <- sample(seq_len(nrow(tmp)), size = 10)
   tmp[[resp]][na_idx] <- NA
-  lfqdata$set_data(tmp)
+  lfqdata <- lfqdata$with_data(tmp)
 
   adata <- prolfquapp::preprocess_anndata_from_lfq(lfqdata, pannot)
   back <- prolfquapp::LFQData_from_anndata(adata)

@@ -12,11 +12,11 @@
 #' the logged protein summary, and IBAQ all follow the filtered quant
 #' automatically -- see the "ProteinAnnotation is annotation, not a filter"
 #' invariant in `AGENTS.md`. Apply this to the long table *before*
-#' `setup_analysis()` / `LFQData$new()`.
+#' `prolfqua::build_lfqdata()`.
 #'
 #' A no-op when `nr_peptides <= 1` (or `NULL`), so default runs are unaffected.
 #'
-#' @param data long-format quant table (before `setup_analysis`)
+#' @param data long-format quant table (before `build_lfqdata`)
 #' @param protein_col name of the parent protein column (single column)
 #' @param peptide_col name of the (stripped) peptide column to count (single column)
 #' @param nr_peptides minimum number of distinct peptides per protein (>= 1)

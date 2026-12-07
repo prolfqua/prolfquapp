@@ -65,13 +65,12 @@ preprocess_SIM <- function(
   }
 
   raw <- prolfquapp::filter_by_peptide_count(raw, "protein_Id", "peptide_Id", nr_peptides)
-  adata <- prolfqua::setup_analysis(raw, config)
-  lfqdata <- prolfqua::LFQData$new(adata, config)
+  lfqdata <- prolfqua::build_lfqdata(raw, config)
 
   # Add contaminant/decoy prefixes (same as sim_data_protAnnot)
   tmp_data <- lfqdata$data_long()
   tmp_data$protein_Id <- prolfquapp::add_RevCon(tmp_data$protein_Id)
-  lfqdata$set_data(tmp_data)
+  lfqdata <- lfqdata$with_data(tmp_data)
 
   pids <- unique(lfqdata$data_long()$protein_Id)
   pids <- pids[!prolfqua::is_decoy(pids, pattern_decoys) & !prolfqua::is_contaminant(pids, pattern_contaminants)]

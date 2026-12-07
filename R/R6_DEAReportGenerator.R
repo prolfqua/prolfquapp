@@ -120,7 +120,8 @@ DEAReportGenerator <- R6::R6Class(
     #' Write DEA results (XLSX, ORA, GSEA files)
     #' @param ORA if TRUE write ORA gene lists
     #' @param GSEA if TRUE write GSEA rank files
-    #' @return list with xlsx_file, ora_files, gsea_files paths
+    #' @return list with xlsx_file, record_file (the analysis record written by \code{prolfqua::write_record()}),
+    #'   ora_files, gsea_files paths
     write_DEA = function(ORA = TRUE, GSEA = TRUE) {
       resultList <- self$prep_result_list()
       dea <- self$deanalyse
@@ -179,7 +180,11 @@ DEAReportGenerator <- R6::R6Class(
       }
       xlsx_file <- file.path(outpath, paste0(self$fname, ".xlsx"))
       writexl::write_xlsx(resultList, path = xlsx_file)
-      list(xlsx_file = xlsx_file, ora_files = ora_files, gsea_files = gsea_files)
+      record_file <- prolfqua::write_record(
+        contrast_obj,
+        file.path(outpath, paste0(self$fname, "_analysis_record.json"))
+      )
+      list(xlsx_file = xlsx_file, record_file = record_file, ora_files = ora_files, gsea_files = gsea_files)
     },
 
     #' @description
@@ -419,12 +424,20 @@ DEAReportGenerator <- R6::R6Class(
 # raw matrix. Decoys are removed before the fit, so their rows stay NA.
 .imputed_assay <- function(facade, mat.raw, rowname) {
   filled <- prolfqua::impute_from_model(facade$model, facade$.lfqdata)
-  mat_filled <- filled$lfqdata$data_wide(as.matrix = TRUE)$data
+  mat_filled <- filled$data_wide(as.matrix = TRUE)$data
   imputed <- .align_to_features(mat_filled, mat.raw)
   modelled <- intersect(rownames(mat.raw), rownames(mat_filled))
   n_unfilled <- sum(rowSums(is.na(imputed[modelled, , drop = FALSE])) > 0)
   if (n_unfilled > 0) {
     stop("lm_impute left missing values for ", n_unfilled, " feature(s); imputedData must be complete.", call. = FALSE)
   }
-  list(matrix = imputed, summary = .feature_rows(filled$summary, rowname, rownames(mat.raw)))
+  response <- filled$response()
+  summary <- filled$data_long() |>
+    dplyr::summarize(
+      n_observed = sum(!is.na(.data[[response]]) & !.data$imputed),
+      n_imputed = sum(.data$imputed),
+      route = dplyr::first(.data$imputation_route),
+      .by = dplyr::all_of(filled$feature_id())
+    )
+  list(matrix = imputed, summary = .feature_rows(summary, rowname, rownames(mat.raw)))
 }

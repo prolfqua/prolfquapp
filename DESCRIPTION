@@ -1,7 +1,7 @@
 Package: prolfquapp
 Type: Package
 Title: Generating Dynamic DEA Reports with the prolfqua R Package
-Version: 2.12.0
+Version: 2.13.0
 Authors@R: c(person("Witold", "Wolski",
         email = c("wew@fgcz.ethz.ch", "wewolski@gmail.com"),
         role = c("aut", "cre"),
@@ -48,7 +48,7 @@ Imports:
   pander,
   plotly,
   progress,
-  prolfqua (>= 1.11.0),
+  prolfqua (>= 1.12.0),
   purrr,
   readr,
   readxl,

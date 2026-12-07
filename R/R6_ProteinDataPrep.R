@@ -53,8 +53,8 @@ ProteinDataPrep <- R6::R6Class(
       # the proportion QC (decoys are kept here and dropped only at the fit;
       # contaminants are kept + labelled, never removed).
       po <- prolfq_app_config$processing_options
-      self$lfq_data_peptide$set_config_value("pattern_decoys", po$pattern_decoys)
-      self$lfq_data_peptide$set_config_value("pattern_contaminants", po$pattern_contaminants)
+      self$lfq_data_peptide <- self$lfq_data_peptide$with_config("pattern_decoys", po$pattern_decoys)
+      self$lfq_data_peptide <- self$lfq_data_peptide$with_config("pattern_contaminants", po$pattern_contaminants)
       self$rowAnnot <- rowAnnot
       self$prolfq_app_config <- prolfq_app_config
     },
@@ -142,8 +142,8 @@ ProteinDataPrep <- R6::R6Class(
         }
       }
 
-      transformed$rename_response("normalized_abundance")
-      self$lfq_data$rename_response("abundance")
+      transformed <- transformed$rename_response("normalized_abundance")
+      self$lfq_data <- self$lfq_data$rename_response("abundance")
       self$lfq_data_transformed <- transformed
       invisible(transformed)
     },
@@ -155,8 +155,8 @@ ProteinDataPrep <- R6::R6Class(
         self$lfq_data_peptide,
         method = self$prolfq_app_config$processing_options$transform
       )
-      self$lfq_data_peptide$rename_response("abundance")
-      transformed$rename_response("normalized_abundance")
+      self$lfq_data_peptide <- self$lfq_data_peptide$rename_response("abundance")
+      transformed <- transformed$rename_response("normalized_abundance")
       self$lfq_data_peptide_transformed <- transformed
       invisible(transformed)
     },

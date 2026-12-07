@@ -134,9 +134,8 @@ preprocess_BGS <- function(
     multiple = "all",
     by = c("raw.file" = "R.FileName")
   )
-  adata <- prolfqua::setup_analysis(report2, config)
-  lfqdata <- prolfqua::LFQData$new(adata, config)
-  lfqdata$remove_small_intensities()
+  lfqdata <- prolfqua::build_lfqdata(report2, config)
+  lfqdata <- lfqdata$remove_small_intensities()
 
   protAnnot <- .uniprot_protein_annotation(
     lfqdata,

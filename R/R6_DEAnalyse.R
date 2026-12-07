@@ -110,8 +110,8 @@ DEAnalyse <- R6::R6Class(
       # Stamp the app's decoy / contaminant patterns onto the modelling config
       # here, at the modelling boundary, so build_facade's targets-only gate
       # fires even when aggregation/transform handed back a fresh config.
-      self$lfq_data$set_config_value("pattern_decoys", po$pattern_decoys)
-      self$lfq_data$set_config_value("pattern_contaminants", po$pattern_contaminants)
+      self$lfq_data <- self$lfq_data$with_config("pattern_decoys", po$pattern_decoys)
+      self$lfq_data <- self$lfq_data$with_config("pattern_contaminants", po$pattern_contaminants)
       self$rowAnnot <- rowAnnot
       self$prolfq_app_config <- prolfq_app_config
       self$contrasts <- contrasts

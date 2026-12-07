@@ -182,7 +182,7 @@ run_qc_preprocess <- function(
     pattern_contaminants = GRP2$processing_options$pattern_contaminants,
     pattern_decoys = GRP2$processing_options$pattern_decoys
   )
-  procsoft$xd$lfqdata$set_config_value("hierarchy_depth", 1)
+  procsoft$xd$lfqdata <- procsoft$xd$lfqdata$with_config("hierarchy_depth", 1)
   list(xd = procsoft$xd, files = procsoft$files, config = GRP2)
 }
 
@@ -226,13 +226,13 @@ run_qc_preprocess <- function(
 # protein-level data.
 .build_nested_deanalyse <- function(data_prep, config, contrasts, default_model) {
   lfq_peptide <- data_prep$lfq_data_peptide$get_copy()
-  lfq_peptide$set_config_value("hierarchy_depth", 1)
+  lfq_peptide <- lfq_peptide$with_config("hierarchy_depth", 1)
   lfq_model <- prolfqua::transform_lfqdata(lfq_peptide, method = config$processing_options$transform)
   report_prep <- prolfquapp::ProteinDataPrep$new(lfq_peptide$get_copy(), data_prep$rowAnnot, config)
   report_prep$aggregate()
   report_prep$transform_data()
-  lfq_peptide$rename_response("abundance")
-  lfq_model$rename_response("normalized_abundance")
+  lfq_peptide <- lfq_peptide$rename_response("abundance")
+  lfq_model <- lfq_model$rename_response("normalized_abundance")
 
   deanalyse <- DEAnalysePeptideToProtein$new(
     lfq_data = lfq_model,

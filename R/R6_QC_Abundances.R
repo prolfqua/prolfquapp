@@ -44,7 +44,7 @@ QC_generator <- R6::R6Class(
     #' @return peptide data in wide format
     get_peptides_wide = function() {
       lfqdata <- self$lfqdata$get_copy()
-      lfqdata$set_config_value("hierarchy_depth", min(2, length(self$lfqdata$hierarchy_keys())))
+      lfqdata <- lfqdata$with_config("hierarchy_depth", min(2, length(self$lfqdata$hierarchy_keys())))
       self$lfqdata_peptide <- prolfquapp::aggregate_data(lfqdata, agg_method = "medpolish")
       invisible(private$annotate(self$lfqdata$data_wide()$data))
     },

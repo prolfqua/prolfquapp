@@ -306,17 +306,19 @@ test_that("run_dea orchestrates nested peptide models and report aggregation", {
   make_lfq <- function(name) {
     object <- new.env(parent = emptyenv())
     object$get_copy <- function() make_lfq(paste0(name, "_copy"))
-    object$set_config_value <- function(key, value) {
+    object$with_config <- function(field, value) {
       events$pipeline <- c(
         events$pipeline,
-        paste(name, "set", key, value)
+        paste(name, "set", field, value)
       )
+      object
     }
     object$rename_response <- function(response) {
       events$pipeline <- c(
         events$pipeline,
         paste(name, "rename", response)
       )
+      object
     }
     object
   }

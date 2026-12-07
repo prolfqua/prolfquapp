@@ -42,7 +42,7 @@ sim_data_protAnnot <- function(Nprot = 100, PROTEIN = FALSE) {
   lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
   tmp_data <- lfqdata$data_long()
   tmp_data$protein_Id <- add_RevCon(tmp_data$protein_Id)
-  lfqdata$set_data(tmp_data)
+  lfqdata <- lfqdata$with_data(tmp_data)
   pids <- grep("^zz|^REV", unique(lfqdata$data_long()$protein_Id), value = TRUE, invert = TRUE)
   addannot <- data.frame(protein_Id = pids, description = stringi::stri_rand_strings(length(pids), 13)) |>
     tidyr::separate(protein_Id, c("cleanID", NA), remove = FALSE)
@@ -131,7 +131,7 @@ sim_data_protAnnot <- function(Nprot = 100, PROTEIN = FALSE) {
 #' lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
 #' tmp <- lfqdata$data_long()
 #' tmp$protein_Id <- add_RevCon(tmp$protein_Id)
-#' lfqdata$set_data(tmp)
+#' lfqdata <- lfqdata$with_data(tmp)
 #' pids <- grep("^zz|^REV", unique(lfqdata$data_long()$protein_Id), value = TRUE, invert = TRUE)
 #' addannot <- data.frame(
 #'   protein_Id = pids,
@@ -180,7 +180,7 @@ ProteinAnnotation <-
       #' @field pattern_decoys pattern_decoys
       pattern_decoys = character(),
       #' @description initialize
-      #' @param lfqdata data frame from \code{\link[prolfqua]{setup_analysis}}
+      #' @param lfqdata \code{LFQData}, e.g. from \code{\link[prolfqua]{build_lfqdata}}
       #' @param row_annot data frame with row annotation. Must carry the
       #'   protein-id column; when it also carries a deeper hierarchy key such
       #'   as \code{site}, the annotation is taken to describe rows at that

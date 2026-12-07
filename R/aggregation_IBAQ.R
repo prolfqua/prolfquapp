@@ -63,16 +63,15 @@ compute_IBAQ_values <- function(
   required <- c(protein_length, nr_tryptic_peptides)
   stopifnot(all(required %in% colnames(protein_annotation$row_annot)))
   rel_annot <- dplyr::select(protein_annotation$row_annot, dplyr::all_of(c(protein_annotation$pID, required)))
-  lfqdata$set_config_value("hierarchy_depth", 1) # you want to roll up to protein
+  lfqdata <- lfqdata$with_config("hierarchy_depth", 1) # you want to roll up to protein
   lfqdataProtTotal <- prolfquapp::aggregate_data(lfqdata, agg_method = "topN", N = 10000)
   response <- sym(lfqdataProtTotal$response())
-  lfqdataProtTotal$set_data(
+  lfqdataProtTotal <- lfqdataProtTotal$with_data(
     dplyr::inner_join(lfqdataProtTotal$data_long(), rel_annot, by = protein_annotation$pID) |>
       dplyr::mutate(
         IBAQValue_proteinLength = !!response / !!sym(protein_length),
         IBAQValue = !!response / ifelse(!!sym(nr_tryptic_peptides) > 0, !!sym(nr_tryptic_peptides), 1)
       )
   )
-  lfqdataProtTotal$get_config()$set_response("IBAQValue")
-  return(lfqdataProtTotal)
+  lfqdataProtTotal$with_config("work_intensity", c(lfqdataProtTotal$get_config()$work_intensity, "IBAQValue"))
 }

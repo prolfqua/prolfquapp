@@ -247,7 +247,7 @@ preprocess_MQ_peptide <- function(
   config$hierarchy_depth <- hierarchy_depth
 
   apeptide <- dplyr::inner_join(annot, peptide, multiple = "all", by = stats::setNames("raw.file", config$file_name))
-  lfqdata <- prolfqua::LFQData$new(prolfqua::setup_analysis(apeptide, config), config)
+  lfqdata <- prolfqua::build_lfqdata(apeptide, config)
 
   fasta_annot <- get_annot_from_fasta(fasta_file)
   fasta_annot <- dplyr::left_join(nrPeptides_exp, fasta_annot, by = c(leading.razor.protein = "fasta.id")) |>
@@ -262,6 +262,6 @@ preprocess_MQ_peptide <- function(
     pattern_contaminants = pattern_contaminants,
     pattern_decoys = pattern_decoys
   )
-  lfqdata$remove_small_intensities()
+  lfqdata <- lfqdata$remove_small_intensities()
   return(list(lfqdata = lfqdata, protein_annotation = prot_annot))
 }

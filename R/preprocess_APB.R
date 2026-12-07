@@ -112,8 +112,8 @@ preprocess_APB <- function(
   quant_keys <- peptide[[file_name]]
   peptide <- dplyr::inner_join(annot, peptide, by = file_name, multiple = "all")
   .diagnose_sample_join(annot[[file_name]], quant_keys, peptide[[file_name]], "APB")
-  lfqdata <- prolfqua::LFQData$new(prolfqua::setup_analysis(peptide, config), config)
-  lfqdata$remove_small_intensities()
+  lfqdata <- prolfqua::build_lfqdata(peptide, config)
+  lfqdata <- lfqdata$remove_small_intensities()
 
   # var holds one row per feature; keep the columns describing its protein,
   # among them protein_length and nr_tryptic_peptides when exported with a FASTA.

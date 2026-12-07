@@ -1,3 +1,8 @@
+# prolfquapp 2.13.0
+
+- Requires prolfqua >= 1.12.0, whose `LFQData` methods return a new object: the readers build their data with `prolfqua::build_lfqdata()` and assign the results of `remove_small_intensities()`, `rename_response()` and configuration changes.
+- The DEA writes `<name>_analysis_record.json` next to the XLSX: the steps that produced the default model's results, with their arguments and package versions, and the problems recorded on the way (prolfqua's `write_record()`).
+
 # prolfquapp 2.12.0
 
 - Requires prolfqua >= 1.11.0 and follows its column names: contrast tables, XLSX sheets, the `SummarizedExperiment` and `AnnData.h5ad` artifacts and the DEA report use `estimate`, `model_name` and `avg_abundance` instead of `diff`, `modelName` and `avgAbd`. `DEAResultReader` reads artifacts written before with the new names, so the report and prophosqua read old and new results alike.

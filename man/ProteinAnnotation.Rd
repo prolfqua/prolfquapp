@@ -16,7 +16,7 @@ xd1$nr_child_exp |> table()
 lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
 tmp <- lfqdata$data_long()
 tmp$protein_Id <- add_RevCon(tmp$protein_Id)
-lfqdata$set_data(tmp)
+lfqdata <- lfqdata$with_data(tmp)
 pids <- grep("^zz|^REV", unique(lfqdata$data_long()$protein_Id), value = TRUE, invert = TRUE)
 addannot <- data.frame(
   protein_Id = pids,
@@ -102,7 +102,7 @@ site id when the annotation describes sites}
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{lfqdata}}{data frame from \code{\link[prolfqua]{setup_analysis}}}
+      \item{\code{lfqdata}}{\code{LFQData}, e.g. from \code{\link[prolfqua]{build_lfqdata}}}
       \item{\code{row_annot}}{data frame with row annotation. Must carry the
 protein-id column; when it also carries a deeper hierarchy key such
 as \code{site}, the annotation is taken to describe rows at that

@@ -1,7 +1,7 @@
 test_that("ProteinDataPrep aggregate returns unchanged site-level data", {
   sim <- raw_sim_lfq_data(level = "peptide", n_proteins = 10)
   lfq <- prolfqua::LFQData$new(sim$data, sim$config)
-  lfq$set_config_value("hierarchy_depth", length(lfq$hierarchy_keys()))
+  lfq <- lfq$with_config("hierarchy_depth", length(lfq$hierarchy_keys()))
 
   row_annot <- data.frame(
     protein_Id = unique(lfq$data_long()$protein_Id),
@@ -102,7 +102,7 @@ test_that("protein log2 calibration names samples without a usable standard", {
   standards <- data$protein_Id %in% c("std1", "std2")
   data$intensity[standards & data$sampleName == "run_B"] <- NA_real_
   data <- data[!(standards & data$sampleName == "run_C"), ]
-  prep$lfq_data$set_data(data)
+  prep$lfq_data <- prep$lfq_data$with_data(data)
 
   expect_error(prep$transform_data(), "run_B, run_C")
   expect_identical(prep$lfq_data$response(), "intensity")
@@ -117,7 +117,7 @@ test_that("nested protein report preparation calibrates by the same rule", {
   prep$prolfq_app_config$processing_options$model <- "ropeca_nested"
   data <- prep$lfq_data$data_long()
   data$intensity[data$sampleName == "run_B" & data$protein_Id != "target"] <- NA_real_
-  prep$lfq_data$set_data(data)
+  prep$lfq_data <- prep$lfq_data$with_data(data)
 
   expect_error(prep$transform_data(), "run_B")
 })

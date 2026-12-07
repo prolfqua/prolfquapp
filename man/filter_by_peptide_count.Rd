@@ -7,7 +7,7 @@
 filter_by_peptide_count(data, protein_col, peptide_col, nr_peptides = 1)
 }
 \arguments{
-\item{data}{long-format quant table (before `setup_analysis`)}
+\item{data}{long-format quant table (before `build_lfqdata`)}
 
 \item{protein_col}{name of the parent protein column (single column)}
 
@@ -32,7 +32,7 @@ right-joined onto the `LFQData` protein set (it seeds `row_annot` from the
 the logged protein summary, and IBAQ all follow the filtered quant
 automatically -- see the "ProteinAnnotation is annotation, not a filter"
 invariant in `AGENTS.md`. Apply this to the long table *before*
-`setup_analysis()` / `LFQData$new()`.
+`prolfqua::build_lfqdata()`.
 
 A no-op when `nr_peptides <= 1` (or `NULL`), so default runs are unaffected.
 }

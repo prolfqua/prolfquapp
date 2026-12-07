@@ -95,7 +95,8 @@ Generates all output files for a differential expression analysis from a DEAnaly
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    list with xlsx_file, ora_files, gsea_files paths
+    list with xlsx_file, record_file (the analysis record written by \code{prolfqua::write_record()}),
+  ora_files, gsea_files paths
   }
 }
 
