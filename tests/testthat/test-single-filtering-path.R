@@ -5,7 +5,8 @@
 # No get_subset(clean()) inner-join filter; one join (the export right_join).
 
 make_fixture <- function(Nprot = 40) {
-  istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = Nprot)
+  # without missing values every protein has a fit; this file tests the filtering path, not missingness
+  istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = Nprot, with_missing = FALSE)
   lfq <- prolfqua::LFQData$new(istar$data, istar$config)
   d <- lfq$data_long()
   d$protein_Id <- prolfquapp::add_RevCon(d$protein_Id) # inject REV_ (~10%) + zz (~5%)
