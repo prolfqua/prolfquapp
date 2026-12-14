@@ -915,7 +915,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../man/add_contrasts_vec.html">Reference</a></li><li class="breadcrumb-item"><a href="../man/LFQData_from_apb.html">LFQData_from_apb</a></li></ol></nav></header><section id="read-one-level-of-an-apb2-result-into-lfqdata" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="read-one-level-of-an-apb2-result-into-lfqdata">Read one level of an APB2 result into LFQData</h2>
 <section id="description" class="level3"><h3 class="anchored" data-anchor-id="description">Description</h3>
-<p>Reads the fields it is given, and no others, from one level of an APB2 result through apbCatalogR’s <code>DataCatalog</code>: each field is a catalog key (<code>“protein_assignment”</code>, <code>“intensity”</code>, <code>“q_value”</code>, <code>“is_proteotypic”</code>, <code>“group”</code>) or, with the prefix <code>v:</code>, the level’s own name (<code>“v:Protein_Q_Value”</code>); as in AnnData, <code>“X”</code> is the level’s primary layer, which its own name does not reach. The run is the file and sample name. The <code>columns</code> are carried into the long table unconfigured, for filters such as <code>LFQData$filter_proteotypic()</code>. The record of the returned <code>LFQData</code> starts with this read.</p>
+<p>Reads the fields it is given, and no others, from one level of an APB2 result through apbCatalogR’s <code>DataCatalog</code>: each field is a catalog key (<code>“protein_assignment”</code>, <code>“intensity”</code>, <code>“q_value”</code>, <code>“is_proteotypic”</code>, <code>“group”</code>) or, with the prefix <code>v:</code>, the level’s own name (<code>“v:Protein_Q_Value”</code>). The run is the file and sample name. The <code>columns</code> are carried into the long table unconfigured, for filters such as <code>LFQData$filter_proteotypic()</code>. The record of the returned <code>LFQData</code> starts with this read.</p>
 </section><section id="usage" class="level3"><h3 class="anchored" data-anchor-id="usage">Usage</h3>
 <pre><code class="language-R">LFQData_from_apb(
   result,
@@ -959,7 +959,7 @@ named character: hierarchy name to var field, e.g. <code>c(protein_Id = “prote
 <code id="response">response</code>
 </td>
 <td>
-layer field of the intensities, e.g.&nbsp;<code>“intensity”</code>, or <code>“X”</code>, the primary layer, in the long table under the result’s name for it
+layer field of the intensities, e.g.&nbsp;<code>“intensity”</code>
 </td>
 </tr>
 <tr>
@@ -983,7 +983,7 @@ layer field of the q-values, or <code>NULL</code>
 <code id="nr_children">nr_children</code>
 </td>
 <td>
-var field of the child count, e.g.&nbsp;<code>“peptide_count”</code>, or <code>NULL</code>: every feature counts 1, as <code><a href="https://fgcz.github.io/prolfqua/reference/build_lfqdata.html">prolfqua::build_lfqdata()</a></code> sets it
+var field of the child count, e.g.&nbsp;<code>“peptide_count”</code>, or <code>NULL</code>
 </td>
 </tr>
 <tr>
@@ -1015,7 +1015,7 @@ named character: column name to var field, e.g. <code>c(proteotypic = “is_prot
 <span><span class="op">)</span></span>
 <span><span class="va">lfq</span><span class="op">$</span><span class="fu">data_long</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 9
+<pre><code># A tibble: 6 × 8
   raw.file sampleName group. protein_Id peptide_Id precursor_Id intensity
   &lt;chr&gt;    &lt;chr&gt;      &lt;chr&gt;  &lt;chr&gt;      &lt;chr&gt;      &lt;chr&gt;            &lt;dbl&gt;
 1 S0       S0         A      v0         v0         F0                 0.2
@@ -1024,7 +1024,7 @@ named character: column name to var field, e.g. <code>c(proteotypic = “is_prot
 4 S1       S1         B      v1         v1         F1                 0.4
 5 S0       S0         A      v2         v2         F2                 0.4
 6 S1       S1         B      v2         v2         F2                 0.5
-# ℹ 2 more variables: q_value &lt;dbl&gt;, nr_children &lt;int&gt;</code></pre>
+# ℹ 1 more variable: q_value &lt;dbl&gt;</code></pre>
 </div>
 </div>
 
