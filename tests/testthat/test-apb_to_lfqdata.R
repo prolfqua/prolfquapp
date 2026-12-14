@@ -66,3 +66,18 @@ test_that("LFQData_from_apb names the levels when the level is missing", {
     "no level 'protein'"
   )
 })
+
+test_that("LFQData_from_apb reads X, the primary layer, under the result's name for it", {
+  path <- apb_test_result("edge-prolfquapp.parquet")
+  adata <- apbCatalogR::read_parsed_levels(path)$levels$peptidoform_ion
+  primary <- adata$uns$apb$storage$primary_layer
+  lfq <- LFQData_from_apb(
+    path,
+    level = "peptidoform_ion",
+    hierarchy = hierarchy,
+    response = "X",
+    factors = c(group. = "group")
+  )
+  expect_equal(lfq$response(), primary)
+  expect_equal(lfq$data_long()[[primary]], as.vector(adata$X))
+})

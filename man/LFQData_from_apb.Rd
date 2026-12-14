@@ -23,7 +23,8 @@ LFQData_from_apb(
 \item{hierarchy}{named character: hierarchy name to var field, e.g.
 \code{c(protein_Id = "protein_assignment", peptide_Id = "peptide")}}
 
-\item{response}{layer field of the intensities, e.g. \code{"intensity"}}
+\item{response}{layer field of the intensities, e.g. \code{"intensity"}, or \code{"X"}, the primary layer, in the
+long table under the result's name for it}
 
 \item{factors}{named character: factor name to obs field, e.g. \code{c(group. = "group")}}
 
@@ -41,7 +42,8 @@ LFQData
 Reads the fields it is given, and no others, from one level of an APB2 result through apbCatalogR's
 \code{DataCatalog}: each field is a catalog key (\code{"protein_assignment"}, \code{"intensity"},
 \code{"q_value"}, \code{"is_proteotypic"}, \code{"group"}) or, with the prefix \code{v:}, the level's own name
-(\code{"v:Protein_Q_Value"}). The run is the file and sample name. The \code{columns} are carried into the
+(\code{"v:Protein_Q_Value"}); as in AnnData, \code{"X"} is the level's primary layer, which its own name does not
+reach. The run is the file and sample name. The \code{columns} are carried into the
 long table unconfigured, for filters such as \code{LFQData$filter_proteotypic()}. The record of the returned
 \code{LFQData} starts with this read.
 }
