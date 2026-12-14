@@ -983,7 +983,7 @@ layer field of the q-values, or <code>NULL</code>
 <code id="nr_children">nr_children</code>
 </td>
 <td>
-var field of the child count, e.g.&nbsp;<code>“peptide_count”</code>, or <code>NULL</code>
+var field of the child count, e.g.&nbsp;<code>“peptide_count”</code>, or <code>NULL</code>: every feature counts 1, as <code><a href="https://fgcz.github.io/prolfqua/reference/build_lfqdata.html">prolfqua::build_lfqdata()</a></code> sets it
 </td>
 </tr>
 <tr>
@@ -1015,7 +1015,7 @@ named character: column name to var field, e.g. <code>c(proteotypic = “is_prot
 <span><span class="op">)</span></span>
 <span><span class="va">lfq</span><span class="op">$</span><span class="fu">data_long</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 8
+<pre><code># A tibble: 6 × 9
   raw.file sampleName group. protein_Id peptide_Id precursor_Id intensity
   &lt;chr&gt;    &lt;chr&gt;      &lt;chr&gt;  &lt;chr&gt;      &lt;chr&gt;      &lt;chr&gt;            &lt;dbl&gt;
 1 S0       S0         A      v0         v0         F0                 0.2
@@ -1024,7 +1024,7 @@ named character: column name to var field, e.g. <code>c(proteotypic = “is_prot
 4 S1       S1         B      v1         v1         F1                 0.4
 5 S0       S0         A      v2         v2         F2                 0.4
 6 S1       S1         B      v2         v2         F2                 0.5
-# ℹ 1 more variable: q_value &lt;dbl&gt;</code></pre>
+# ℹ 2 more variables: q_value &lt;dbl&gt;, nr_children &lt;int&gt;</code></pre>
 </div>
 </div>
 

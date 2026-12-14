@@ -904,7 +904,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="prolfquapp-2.14.0" class="level1">
 <h1>prolfquapp 2.14.0</h1>
 <ul>
-<li><code>LFQData_from_apb()</code> reads one level of an APB2 result (apb2, apb-fasta) into <code>LFQData</code> through apbCatalogR: the hierarchy, intensity, q-value, child count, factors and extra columns are named by catalog key (<code>protein_assignment</code>, <code>intensity</code>, <code>q_value</code>, <code>is_proteotypic</code>, <code>group</code>) or by the level’s own name (<code>v:</code> prefix), with <code>X</code> for the primary layer as in AnnData, and only those fields are read. Extra columns stay in the long table for filters such as prolfqua’s <code>filter_proteotypic()</code>; the read is the first step of the data’s record.</li>
+<li><code>LFQData_from_apb()</code> reads one level of an APB2 result (apb2, apb-fasta) into <code>LFQData</code> through apbCatalogR: the hierarchy, intensity, q-value, child count, factors and extra columns are named by catalog key (<code>protein_assignment</code>, <code>intensity</code>, <code>q_value</code>, <code>is_proteotypic</code>, <code>group</code>) or by the level’s own name (<code>v:</code> prefix), with <code>X</code> for the primary layer as in AnnData, and only those fields are read; without a child-count field every feature counts 1, as <code>prolfqua::build_lfqdata()</code> sets it. Extra columns stay in the long table for filters such as prolfqua’s <code>filter_proteotypic()</code>; the read is the first step of the data’s record.</li>
 </ul>
 </section>
 <section id="prolfquapp-2.13.0" class="level1">
