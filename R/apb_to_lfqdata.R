@@ -35,7 +35,8 @@
 #'   long table under the result's name for it
 #' @param factors named character: factor name to obs field, e.g. \code{c(group. = "group")}
 #' @param ident_q_value layer field of the q-values, or \code{NULL}
-#' @param nr_children var field of the child count, e.g. \code{"peptide_count"}, or \code{NULL}
+#' @param nr_children var field of the child count, e.g. \code{"peptide_count"}, or \code{NULL}: every feature
+#'   counts 1, as \code{prolfqua::build_lfqdata()} sets it
 #' @param columns named character: column name to var field, e.g.
 #'   \code{c(proteotypic = "is_proteotypic", species = "fasta_matching_organisms")}
 #' @return LFQData
@@ -79,7 +80,10 @@ LFQData_from_apb <- function(
   var_fields <- c(hierarchy, if (!is.null(nr_children)) c(nr_children = nr_children), columns)
   primary <- result$levels[[level]]$uns$apb$storage$primary_layer
   long <- .apb_long(fields, factors, var_fields, c(response, ident_q_value), primary)
-  config <- .apb_configuration(hierarchy, .apb_column(response, primary), factors, ident_q_value, nr_children)
+  if (is.null(nr_children)) {
+    long$nr_children <- 1L
+  }
+  config <- .apb_configuration(hierarchy, .apb_column(response, primary), factors, ident_q_value)
 
   lfq <- prolfqua::LFQData$new(long, config)
   lfq$get_record()$add_step(
@@ -121,7 +125,7 @@ LFQData_from_apb <- function(
 }
 
 # The AnalysisConfiguration of the long table .apb_long() builds; `response` is the response column
-.apb_configuration <- function(hierarchy, response, factors, ident_q_value, nr_children) {
+.apb_configuration <- function(hierarchy, response, factors, ident_q_value) {
   config <- prolfqua::AnalysisConfiguration$new()
   config$file_name <- "raw.file"
   config$sample_name <- "sampleName"
@@ -130,7 +134,7 @@ LFQData_from_apb <- function(
   config$factors <- stats::setNames(as.list(names(factors)), names(factors))
   config$factor_depth <- length(factors)
   config$ident_q_value <- if (is.null(ident_q_value)) character() else .apb_column(ident_q_value)
-  config$nr_children <- if (is.null(nr_children)) character() else "nr_children"
+  config$nr_children <- "nr_children"
   config$set_response(response)
   config
 }

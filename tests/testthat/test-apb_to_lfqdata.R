@@ -21,8 +21,9 @@ test_that("LFQData_from_apb reads the named fields only, one row per run and fea
   data <- lfq$data_long()
   expect_setequal(
     names(data),
-    c("raw.file", "sampleName", "group.", names(hierarchy), "intensity", "q_value")
+    c("raw.file", "sampleName", "group.", names(hierarchy), "nr_children", "intensity", "q_value")
   )
+  expect_true(all(data$nr_children == 1L))
   expect_equal(nrow(data), nrow(adata$obs) * nrow(adata$var))
   expect_equal(lfq$hierarchy_keys(), names(hierarchy))
   expect_equal(lfq$response(), "intensity")

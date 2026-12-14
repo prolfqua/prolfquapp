@@ -1,6 +1,6 @@
 # prolfquapp 2.14.0
 
-- `LFQData_from_apb()` reads one level of an APB2 result (apb2, apb-fasta) into `LFQData` through apbCatalogR: the hierarchy, intensity, q-value, child count, factors and extra columns are named by catalog key (`protein_assignment`, `intensity`, `q_value`, `is_proteotypic`, `group`) or by the level's own name (`v:` prefix), with `X` for the primary layer as in AnnData, and only those fields are read. Extra columns stay in the long table for filters such as prolfqua's `filter_proteotypic()`; the read is the first step of the data's record.
+- `LFQData_from_apb()` reads one level of an APB2 result (apb2, apb-fasta) into `LFQData` through apbCatalogR: the hierarchy, intensity, q-value, child count, factors and extra columns are named by catalog key (`protein_assignment`, `intensity`, `q_value`, `is_proteotypic`, `group`) or by the level's own name (`v:` prefix), with `X` for the primary layer as in AnnData, and only those fields are read; without a child-count field every feature counts 1, as `prolfqua::build_lfqdata()` sets it. Extra columns stay in the long table for filters such as prolfqua's `filter_proteotypic()`; the read is the first step of the data's record.
 
 # prolfquapp 2.13.0
 

@@ -30,7 +30,8 @@ long table under the result's name for it}
 
 \item{ident_q_value}{layer field of the q-values, or \code{NULL}}
 
-\item{nr_children}{var field of the child count, e.g. \code{"peptide_count"}, or \code{NULL}}
+\item{nr_children}{var field of the child count, e.g. \code{"peptide_count"}, or \code{NULL}: every feature
+counts 1, as \code{prolfqua::build_lfqdata()} sets it}
 
 \item{columns}{named character: column name to var field, e.g.
 \code{c(proteotypic = "is_proteotypic", species = "fasta_matching_organisms")}}
