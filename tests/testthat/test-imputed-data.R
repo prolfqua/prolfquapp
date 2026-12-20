@@ -32,15 +32,14 @@ test_that("imputedData fills a missing cell with the protein model's prediction"
   skip_if(is.na(protein), "no protein took the fitted route")
 
   facade <- dea$contrast_results[[dea$default_model]]
-  model_df <- facade$model$model_df
-  fit <- model_df$linear_model[[which(model_df$protein_Id == protein)]]
   sample <- colnames(transformed)[is.na(transformed[protein, ])][1]
   annotation <- dplyr::distinct(dplyr::select(
     facade$.lfqdata$data_long(),
     dplyr::all_of(facade$.lfqdata$get_config()$annotation_vars())
   ))
   newdata <- annotation[annotation[[facade$.lfqdata$sample_name()]] == sample, ]
-  expect_equal(imputed[protein, sample], unname(stats::predict(fit, newdata = newdata)))
+  newdata[[facade$.lfqdata$feature_id()]] <- protein
+  expect_equal(imputed[protein, sample], stats::predict(facade, newdata = newdata)$prediction)
 })
 
 test_that("imputedData is written only for the lm_impute default model", {
