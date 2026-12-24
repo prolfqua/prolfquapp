@@ -31,10 +31,10 @@ aggregate_data <- function(
     aggregator$aggregate()
     lfqdata <- aggregator$lfq_agg
   } else {
-    transformed <- prolfqua::transform_response(lfqdata, log)
+    transformed <- prolfqua::transform_response(lfqdata, "log")
     aggregator <- transformed$get_aggregator(agg_method)
     aggregator$aggregate()
-    lfqdata <- prolfqua::transform_response(aggregator$lfq_agg, exp, transformed = FALSE)
+    lfqdata <- prolfqua::transform_response(aggregator$lfq_agg, "exp", transformed = FALSE)
   }
   return(lfqdata)
 }
