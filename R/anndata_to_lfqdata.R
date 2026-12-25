@@ -120,6 +120,8 @@ anndata_to_long <- function(adata, config) {
   obs_df <- as.data.frame(adata$obs)
   var_df <- as.data.frame(adata$var)
   melt <- function(mat, value_name) {
+    # H5AD encodes missing numeric cells as NaN. LFQData uses NA for missing observations.
+    mat[is.nan(mat)] <- NA
     dimnames(mat) <- list(rownames(obs_df), rownames(var_df))
     long <- as.data.frame(mat, check.names = FALSE)
     long[[config$sample_name]] <- rownames(obs_df)

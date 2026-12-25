@@ -161,3 +161,17 @@ test_that("a DEA of an APB file writes the input and its results to MuData.h5mu"
   reader <- prolfquapp::DEAResultReader$new(outdir$data_files$mudata_file)
   expect_setequal(unique(reader$contrast_table$protein_Id), mudata$modalities$dea$var_names)
 })
+
+test_that("H5AD NaN cells become missing intensities and identification values", {
+  adata <- anndataR::read_h5ad(apb_fixture())
+  adata$X[1, 1] <- NaN
+  adata$layers[["qValue"]][1, 1] <- NaN
+  path <- withr::local_tempfile(fileext = ".h5ad")
+  prolfquapp::write_h5ad_atomic(adata, path)
+  stored <- anndataR::read_h5ad(path)
+  back <- prolfquapp::LFQData_from_anndata(stored)$lfqdata$data_long()
+  expect_identical(back$intensity[1], NA_real_)
+  expect_identical(back$qValue[1], NA_real_)
+  expect_false(any(is.nan(back$intensity)))
+  expect_equal(back$intensity[2], stored$X[1, 2], ignore_attr = TRUE)
+})

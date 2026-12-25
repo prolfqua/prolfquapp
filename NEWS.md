@@ -1,5 +1,7 @@
 # prolfquapp 2.14.1
 
+- `LFQData_from_anndata()` reads missing intensities and layer values from H5AD as R missing values so prolfqua can fit the data.
+
 - `LFQData_from_apb()` moved to prolfquapb. Use `prolfquapb::LFQData_from_apb()` with the same arguments.
 
 - Requires prolfqua >= 1.35.0, whose `transform_response()` takes the name of a function; results are unchanged.
